@@ -1,0 +1,275 @@
+.header-container-main {
+    background-color: var(--primary-red);
+    color: var(--white);
+    padding: 1rem 0;
+    width: 100%;
+}
+
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    // max-width and padding removed to use Tailwind container
+
+    .left-section {
+        display: flex;
+        align-items: center;
+        gap: 3rem; // Increased gap between logo and social icons
+
+        .logo-container {
+
+            // Increase logo size
+            img {
+                height: 50px; // Increased from 40px
+                width: auto;
+                object-fit: contain;
+            }
+        }
+
+        .social-icons-container {
+            display: flex;
+            gap: 40px; // Exact gap from Figma
+
+            div {
+                width: 20.24px;
+                height: 20.24px;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                cursor: pointer;
+                transition: transform 0.2s ease, opacity 0.2s ease;
+
+                svg {
+                    width: 100%;
+                    height: 100%;
+                }
+
+                &:hover {
+                    transform: scale(1.1);
+                    opacity: 0.8;
+                }
+            }
+        }
+    }
+
+    .right-section {
+        display: flex;
+        align-items: center;
+        gap: 2rem;
+
+        .buttons-container {
+            display: flex;
+            gap: 1rem;
+
+            button {
+                display: flex;
+                align-items: center;
+                gap: 0.5rem;
+                padding: 0.6rem 1.2rem;
+                border-radius: 9999px;
+                font-size: 0.95rem;
+                font-weight: 500;
+                cursor: pointer;
+                transition: all 0.3s ease;
+
+                // Menu button
+                &:nth-child(1) {
+                    background-color: transparent;
+                    border: 1px solid var(--white);
+                    color: var(--white);
+
+                    &:hover {
+                        background-color: var(--white);
+                        color: var(--primary-red);
+
+                        img {
+                            filter: invert(15%) sepia(95%) saturate(6932%) hue-rotate(352deg) brightness(96%) contrast(97%);
+                        }
+                    }
+                }
+
+                // Contact button
+                &:nth-child(2) {
+                    background-color: var(--white);
+                    color: var(--primary-red);
+                    border: 1px solid var(--white);
+
+                    &:hover {
+                        background-color: transparent;
+                        color: var(--white);
+
+                        img {
+                            filter: brightness(0) invert(1);
+                        }
+                    }
+                }
+
+                img {
+                    height: 18px;
+                    width: auto;
+                    transition: filter 0.3s ease;
+                }
+            }
+        }
+
+        .hamburger-menu {
+            width: 35px;
+            height: 24px;
+            position: relative;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            z-index: 60; // Highest z-index
+
+            span {
+                display: block;
+                width: 100%;
+                height: 3px; // Slightly thicker
+                background-color: var(--white);
+                transition: all 0.3s ease-in-out;
+                transform-origin: center;
+            }
+
+            &.open {
+                span:nth-child(1) {
+                    transform: translateY(10.5px) rotate(45deg);
+                }
+
+                span:nth-child(2) {
+                    opacity: 0;
+                }
+
+                span:nth-child(3) {
+                    transform: translateY(-10.5px) rotate(-45deg);
+                }
+            }
+        }
+    }
+}
+
+// Mobile Menu Overlay (Top expansion)
+.mobile-menu-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    // Height handled dynamically or via max-height transition
+    background-color: var(--primary-red);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    padding-top: 100px;
+    gap: 2rem;
+    z-index: 50;
+    transition: transform 0.4s ease-in-out, opacity 0.4s ease;
+    transform: translateY(-100%);
+    opacity: 0;
+
+    &.open {
+        transform: translateY(0);
+        opacity: 1;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5); // Shadow for the menu itself
+    }
+
+    a {
+        color: var(--white);
+        font-size: 2rem;
+        font-weight: 700;
+        text-decoration: none;
+        transition: color 0.3s ease;
+
+        &:hover {
+            color: var(--secondary-brown);
+        }
+    }
+}
+
+// Desktop Menu Overlay (Right Side Slide-in)
+.desktop-menu-overlay {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 40vw; // 40% width
+    height: 100vh;
+    background-color: var(--primary-red);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 3rem;
+    z-index: 50;
+    transform: translateX(100%);
+    transition: transform 0.4s cubic-bezier(0.77, 0, 0.175, 1);
+
+    &.open {
+        transform: translateX(0);
+        box-shadow: -10px 0 30px rgba(0, 0, 0, 0.2);
+    }
+
+    a {
+        color: var(--white);
+        font-size: 3rem; // Larger font for desktop
+        font-weight: 800;
+        text-decoration: none;
+        position: relative;
+
+        &::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 3px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--white);
+            transition: width 0.3s ease;
+        }
+
+        &:hover::after {
+            width: 100%;
+        }
+    }
+}
+
+// Backdrop (The black overlay)
+.menu-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.6); // Black overlay with opacity
+    z-index: 40; // Behind menu, above content
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+
+    &.open {
+        opacity: 1;
+        visibility: visible;
+    }
+}
+
+
+// Media Queries for Responsiveness
+@media (max-width: 1024px) {
+    .header-container {
+        // padding removed
+
+        .left-section {
+            gap: 1.5rem;
+
+            .social-icons-container {
+                display: none; // Hide social on tablet/mobile
+            }
+        }
+
+        .right-section {
+            .buttons-container {
+                display: none; // Hide buttons on tablet/mobile
+            }
+        }
+    }
+}
