@@ -87,13 +87,7 @@ const Header = () => {
                     </div>
                 </div>
 
-                {/* Mobile Menu Overlay */}
-                <div className={`mobile-menu-overlay ${isMenuOpen ? 'open' : ''}`}>
-                    <Link href="/" onClick={toggleMenu}>Home</Link>
-                    <Link href="/about" onClick={toggleMenu}>About</Link>
-                    <Link href="/menu" onClick={toggleMenu}>Menu</Link>
-                    <Link href="/blog" onClick={toggleMenu}>Blog</Link>
-                </div>
+
             </header>
 
             {/* Backdrop for both Mobile and Desktop */}
