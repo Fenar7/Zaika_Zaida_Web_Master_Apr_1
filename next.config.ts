@@ -1,7 +1,11 @@
 import type { NextConfig } from "next";
+import path from "path";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  sassOptions: {
+    includePaths: [path.join(__dirname, 'app')],
+    prependData: `@import "styles/variables.scss";`,
+  },
 };
 
 export default nextConfig;
