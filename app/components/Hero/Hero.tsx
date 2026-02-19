@@ -14,7 +14,18 @@ Malabar!</h1>
     </div>
 
     <div className="cta-container-section">
-        
+        <p>
+            From Malabar classics to infused specials, bold flavour built with precision and care.
+        </p>
+
+        <div className="cta-buttons-container">
+            <button>Menu</button>
+            <button>Contact us</button>
+        </div>
+    </div>
+
+    <div className="water-mark-logo-container">
+        <img src="" alt="" />
     </div>
 </div>
     </div>
