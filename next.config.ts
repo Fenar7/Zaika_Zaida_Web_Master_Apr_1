@@ -3,8 +3,8 @@ import path from "path";
 
 const nextConfig: NextConfig = {
   sassOptions: {
-    includePaths: [path.join(__dirname, 'app')],
-    prependData: `@import "styles/variables.scss";`,
+    includePaths: [process.cwd()],
+    prependData: `@import "app/styles/variables";`,
   },
 };
 

@@ -8,6 +8,13 @@
 
 :root {
     --font-helvetica: "Helvetica Neue", sans-serif;
+    --primary-red: #{$primary-red};
+    --secondary-brown: #{$secondary-brown};
+    --white: #{$white};
+    --acc-orange: #{$acc-orange};
+    --dark-grey: #{$dark-grey};
+    --light-grey: #{$light-grey};
+    --black: #{$black};
 }
 
 body {
