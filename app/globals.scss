@@ -1,0 +1,15 @@
+@import "styles/fonts";
+@import "styles/variables";
+@import "tailwindcss";
+
+@theme {
+    --font-helvetica: "Helvetica Neue", sans-serif;
+}
+
+:root {
+    --font-helvetica: "Helvetica Neue", sans-serif;
+}
+
+body {
+    font-family: var(--font-helvetica);
+}
