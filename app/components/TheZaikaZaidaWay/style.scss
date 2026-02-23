@@ -88,7 +88,10 @@
     display: flex;
     flex-direction: column;
     gap: 1.25rem;
-    padding-top: 100px; // aligns with top of second (staggered) image card
+    // Center vertically with the second image card:
+    // card2 starts at margin-top:100px, height:500px → center = 100 + 250 = 350px
+    margin-top: 350px;
+    transform: translateY(-50%);
     align-self: flex-start;
 
     // "The Zaika Zaida Way" heading
@@ -183,7 +186,9 @@
     }
 
     .right-content-section {
-        padding-top: 80px;
+        // card2: offset=80px, height=410px → center = 80+205 = 285px
+        margin-top: 285px;
+        transform: translateY(-50%);
 
         .zzw-title {
             font-size: 48px;
@@ -222,7 +227,9 @@
     }
 
     .right-content-section {
-        padding-top: 60px;
+        // card2: offset=60px, height=340px → center = 60+170 = 230px
+        margin-top: 230px;
+        transform: translateY(-50%);
 
         .zzw-title {
             font-size: 40px;
@@ -274,7 +281,9 @@
     }
 
     .right-content-section {
-        padding-top: 0; // stacked layout — no offset needed
+        margin-top: 0;
+        transform: none;
+        padding-top: 0;
         width: 100%;
 
         .zzw-title {
