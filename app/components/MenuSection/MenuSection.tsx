@@ -5,7 +5,6 @@ import useEmblaCarousel from 'embla-carousel-react'
 import Image from 'next/image'
 import './style.scss'
 
-// ── Menu data ────────────────────────────────────────────────
 const menuItems = [
     {
         id: 1,
@@ -66,10 +65,10 @@ const MenuSection = () => {
     const scrollNext = useCallback(() => emblaApi?.scrollNext(), [emblaApi])
 
     return (
-        <div className='ms-outer flex items-center justify-center'>
-            <div className="ms-inner container">
+        <div className="ms-outer">
 
-                {/* ── Title Row ── */}
+            {/* ── Title row — centred via --ms-gutter padding in SCSS ── */}
+            <div className="ms-title-wrap">
                 <div className="ms-title-row">
                     <div className="ms-title-left">
                         <h2>Explore our seasonal menu</h2>
@@ -86,60 +85,61 @@ const MenuSection = () => {
                                 style={{ objectFit: 'contain' }}
                             />
                         </button>
-
                         <p className="ms-subtext">
                             Signature chicken specials, Malabar classics, and bold infused favourites—crafted for depth, aroma, and a clean finish.
                         </p>
                     </div>
                 </div>
+            </div>
 
-                {/* ── Slider ── */}
-                <div className="ms-slider-wrapper">
-                    <button
-                        className={`ms-arrow ms-arrow--prev ${!canScrollPrev ? 'disabled' : ''}`}
-                        onClick={scrollPrev}
-                        aria-label="Previous"
-                        disabled={!canScrollPrev}
-                    >
-                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-                            <path d="M13 4L7 10L13 16" stroke="white" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-                        </svg>
-                    </button>
-
-                    <div className="ms-embla" ref={emblaRef}>
-                        <div className="ms-embla-track">
-                            {menuItems.map((item) => (
-                                <div className="ms-card" key={item.id}>
-                                    <div className="ms-card-img">
-                                        <Image
-                                            src={item.image}
-                                            alt={item.title}
-                                            fill
-                                            style={{ objectFit: 'cover', objectPosition: 'center' }}
-                                        />
-                                    </div>
-                                    <div className="ms-card-text">
-                                        <h5>{item.title}</h5>
-                                        <p>{item.description}</p>
-                                    </div>
+            {/* ── Slider — full-width, extends past container right edge ── */}
+            <div className="ms-slider-section">
+                {/* Embla root */}
+                <div className="ms-embla" ref={emblaRef}>
+                    <div className="ms-embla-track">
+                        {menuItems.map((item) => (
+                            <div className="ms-card" key={item.id}>
+                                <div className="ms-card-img">
+                                    <Image
+                                        src={item.image}
+                                        alt={item.title}
+                                        fill
+                                        style={{ objectFit: 'cover', objectPosition: 'center' }}
+                                    />
                                 </div>
-                            ))}
-                        </div>
+                                <div className="ms-card-text">
+                                    <h5>{item.title}</h5>
+                                    <p>{item.description}</p>
+                                </div>
+                            </div>
+                        ))}
                     </div>
-
-                    <button
-                        className={`ms-arrow ms-arrow--next ${!canScrollNext ? 'disabled' : ''}`}
-                        onClick={scrollNext}
-                        aria-label="Next"
-                        disabled={!canScrollNext}
-                    >
-                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-                            <path d="M7 4L13 10L7 16" stroke="white" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-                        </svg>
-                    </button>
                 </div>
 
+                {/* Arrows — absolutely positioned over the slider */}
+                <button
+                    className={`ms-arrow ms-arrow--prev ${!canScrollPrev ? 'disabled' : ''}`}
+                    onClick={scrollPrev}
+                    aria-label="Previous"
+                    disabled={!canScrollPrev}
+                >
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M13 4L7 10L13 16" stroke="white" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                </button>
+
+                <button
+                    className={`ms-arrow ms-arrow--next ${!canScrollNext ? 'disabled' : ''}`}
+                    onClick={scrollNext}
+                    aria-label="Next"
+                    disabled={!canScrollNext}
+                >
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M7 4L13 10L7 16" stroke="white" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                </button>
             </div>
+
         </div>
     )
 }

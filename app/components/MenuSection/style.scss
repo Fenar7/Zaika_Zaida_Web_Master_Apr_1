@@ -1,16 +1,26 @@
 @import "../../styles/variables";
 
 // ============================================================
-// MENU SECTION — all class names prefixed with "ms-" to
-// prevent any collisions with other section stylesheets
+// MENU SECTION — all "ms-" prefixed to avoid global collisions
+//
+// --ms-gutter is defined on .ms-outer and inherited by:
+//   • .ms-title-wrap  (padding both sides = centered container)
+//   • .ms-slider-section (padding left only = first card aligns)
+//   • .ms-arrow--prev    (left position = card edge)
+//
+// Gutter formula matches Tailwind v4 container max-widths:
+//   2xl ≥ 1536px   1280px ≤ 1535px   1024px ≤ 1279px
+//    768px ≤ 1023px    640px ≤ 767px    <640px = 1rem
 // ============================================================
 
 .ms-outer {
+    // Single source of truth for all horizontal spacing
+    --ms-gutter: max(0px, calc((100vw - 1536px) / 2));
+    --ms-card-img-h: 470px;
+
     background-color: $dark-grey;
     width: 100%;
-}
-
-.ms-inner {
+    overflow: hidden;
     display: flex;
     flex-direction: column;
     padding-top: 4rem;
@@ -18,7 +28,45 @@
     gap: 3rem;
 }
 
-// ── Title row ──────────────────────────────────────────────
+// Gutter overrides per breakpoint
+@media (max-width: 1535px) {
+    .ms-outer {
+        --ms-gutter: max(0px, calc((100vw - 1280px) / 2));
+    }
+}
+
+@media (max-width: 1279px) {
+    .ms-outer {
+        --ms-gutter: max(0px, calc((100vw - 1024px) / 2));
+    }
+}
+
+@media (max-width: 1023px) {
+    .ms-outer {
+        --ms-gutter: max(0px, calc((100vw - 768px) / 2));
+    }
+}
+
+@media (max-width: 767px) {
+    .ms-outer {
+        --ms-gutter: max(0px, calc((100vw - 640px) / 2));
+    }
+}
+
+@media (max-width: 639px) {
+    .ms-outer {
+        --ms-gutter: 1rem;
+    }
+}
+
+// ── Title wrapper — centred via symmetric gutter padding ────
+.ms-title-wrap {
+    width: 100%;
+    padding-left: var(--ms-gutter);
+    padding-right: var(--ms-gutter);
+}
+
+// ── Title row grid ─────────────────────────────────────────
 .ms-title-row {
     display: grid;
     grid-template-columns: 2fr 3fr;
@@ -58,7 +106,6 @@
     border: 1.5px solid rgba(255, 255, 255, 0.55);
     cursor: pointer;
     transition: background 0.3s ease, border-color 0.3s ease;
-
     color: $white;
     font-family: "Poppins", var(--font-poppins), sans-serif;
     font-size: 16px;
@@ -89,43 +136,14 @@
     text-align: right;
 }
 
-// ── Slider wrapper ─────────────────────────────────────────
-.ms-slider-wrapper {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
+// ── Slider section — left-padded to align with title ───────
+.ms-slider-section {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    padding-left: var(--ms-gutter); // first card aligns with title left edge
 }
 
-.ms-arrow {
-    flex-shrink: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 44px;
-    height: 44px;
-    border-radius: 50%;
-    border: 1.5px solid rgba(255, 255, 255, 0.40);
-    background: transparent;
-    cursor: pointer;
-    transition: background 0.25s ease, border-color 0.25s ease, opacity 0.25s ease;
-    color: $white;
-
-    svg {
-        display: block;
-    }
-
-    &:hover:not(.disabled) {
-        background: rgba(255, 255, 255, 0.10);
-        border-color: rgba(255, 255, 255, 0.80);
-    }
-
-    &.disabled {
-        opacity: 0.25;
-        cursor: default;
-    }
-}
-
-// ── Embla carousel ─────────────────────────────────────────
 .ms-embla {
     overflow: hidden;
     width: 100%;
@@ -138,13 +156,13 @@
 
 .ms-embla-track {
     display: flex;
-    gap: 3rem;
+    gap: 1.5rem;
     user-select: none;
     -webkit-touch-callout: none;
     touch-action: pan-y pinch-zoom;
 }
 
-// ── Card — 370×302px image at 1920×1080 ────────────────────
+// ── Card ───────────────────────────────────────────────────
 .ms-card {
     flex: 0 0 370px;
     display: flex;
@@ -154,8 +172,8 @@
     .ms-card-img {
         position: relative;
         width: 370px;
-        height: 302px;
-        border-radius: 10px;
+        height: 470px;
+        border-radius: 1.0625rem; // 17px
         overflow: hidden;
         flex-shrink: 0;
 
@@ -189,13 +207,69 @@
     }
 }
 
+// ── Navigation arrows ─────────────────────────────────────
+.ms-arrow {
+    position: absolute;
+    z-index: 10;
+    top: calc(var(--ms-card-img-h) / 2);
+    transform: translateY(-50%);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(255, 255, 255, 0.45);
+    background: rgba(37, 31, 29, 0.65);
+    cursor: pointer;
+    transition: background 0.25s ease, border-color 0.25s ease, opacity 0.25s ease;
+    color: $white;
+
+    svg {
+        display: block;
+    }
+
+    &:hover:not(:disabled) {
+        background: rgba(255, 255, 255, 0.15);
+        border-color: rgba(255, 255, 255, 0.85);
+    }
+
+    &.disabled,
+    &:disabled {
+        opacity: 0.25;
+        cursor: default;
+        pointer-events: none;
+    }
+
+    // Left: sits centred on the first card's left edge (half in gutter, half on card)
+    &--prev {
+        left: max(0.25rem, calc(var(--ms-gutter) - 1.375rem));
+    }
+
+    // Right: stays near the viewport right edge
+    &--next {
+        right: 0.75rem;
+    }
+}
+
 // ============================================================
 // RESPONSIVE
 // ============================================================
 
-@media (max-width: 1280px) {
+@media (max-width: 1535px) {
     .ms-title-left h2 {
-        font-size: 48px;
+        font-size: 52px;
+    }
+}
+
+@media (max-width: 1280px) {
+    .ms-outer {
+        --ms-card-img-h: 380px;
+    }
+
+    .ms-title-left h2 {
+        font-size: 46px;
     }
 
     .ms-card {
@@ -203,16 +277,20 @@
 
         .ms-card-img {
             width: 300px;
-            height: 244px;
+            height: 380px;
         }
     }
 
     .ms-embla-track {
-        gap: 2rem;
+        gap: 1.25rem;
     }
 }
 
 @media (max-width: 1024px) {
+    .ms-outer {
+        --ms-card-img-h: 330px;
+    }
+
     .ms-title-row {
         grid-template-columns: 1fr;
         gap: 1.5rem;
@@ -220,72 +298,74 @@
     }
 
     .ms-title-right {
-        align-items: flex-start; // stacked layout — align left
+        align-items: flex-start;
     }
 
     .ms-title-left h2 {
-        font-size: 40px;
+        font-size: 38px;
     }
 
     .ms-subtext {
         font-size: 17px;
         max-width: 100%;
+        text-align: left;
     }
 
     .ms-card {
-        flex: 0 0 260px;
+        flex: 0 0 256px;
 
         .ms-card-img {
-            width: 260px;
-            height: 212px;
-        }
-
-        .ms-card-text h5 {
-            font-size: 21px;
-        }
-
-        .ms-card-text p {
-            font-size: 15px;
-            line-height: 26px;
+            width: 256px;
+            height: 330px;
         }
     }
 
+    .ms-card .ms-card-text h5 {
+        font-size: 21px;
+    }
+
+    .ms-card .ms-card-text p {
+        font-size: 15px;
+        line-height: 26px;
+    }
+
     .ms-embla-track {
-        gap: 1.5rem;
+        gap: 1rem;
     }
 }
 
 @media (max-width: 768px) {
-    .ms-inner {
+    .ms-outer {
+        --ms-card-img-h: 272px;
         padding-top: 3rem;
         padding-bottom: 3rem;
         gap: 2rem;
     }
 
     .ms-title-left h2 {
-        font-size: 34px;
+        font-size: 32px;
     }
 
     .ms-card {
-        flex: 0 0 220px;
+        flex: 0 0 210px;
 
         .ms-card-img {
-            width: 220px;
-            height: 180px;
-        }
-
-        .ms-card-text h5 {
-            font-size: 18px;
-        }
-
-        .ms-card-text p {
-            font-size: 13px;
-            line-height: 22px;
+            width: 210px;
+            height: 272px;
         }
     }
 
+    .ms-card .ms-card-text h5 {
+        font-size: 18px;
+    }
+
+    .ms-card .ms-card-text p {
+        font-size: 13px;
+        line-height: 22px;
+    }
+
     .ms-embla-track {
-        gap: 1.25rem;
+        gap: 0.875rem;
     }
 
     .ms-arrow {
@@ -295,8 +375,12 @@
 }
 
 @media (max-width: 480px) {
+    .ms-outer {
+        --ms-card-img-h: 220px;
+    }
+
     .ms-title-left h2 {
-        font-size: 28px;
+        font-size: 26px;
     }
 
     .ms-explore-btn {
@@ -305,20 +389,20 @@
     }
 
     .ms-card {
-        flex: 0 0 180px;
+        flex: 0 0 170px;
 
         .ms-card-img {
-            width: 180px;
-            height: 148px;
+            width: 170px;
+            height: 220px;
         }
+    }
 
-        .ms-card-text h5 {
-            font-size: 16px;
-        }
+    .ms-card .ms-card-text h5 {
+        font-size: 16px;
+    }
 
-        .ms-card-text p {
-            font-size: 12px;
-            line-height: 20px;
-        }
+    .ms-card .ms-card-text p {
+        font-size: 12px;
+        line-height: 20px;
     }
 }
