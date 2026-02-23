@@ -6,7 +6,7 @@ import './style.scss';
 
 const Hero = () => {
     return (
-        <section className="hero-section" aria-label="Hero Section">
+        <section className="hero-section flex items-center justify-center" aria-label="Hero Section">
 
             {/* ── Background Image ── */}
             <div className="hero-bg">
@@ -22,7 +22,7 @@ const Hero = () => {
             </div>
 
             {/* ── Content Grid ── */}
-            <div className="hero-content">
+            <div className="hero-content container">
 
                 {/* TOP-RIGHT: brand label + main title */}
                 <div className="hero-top-right">
