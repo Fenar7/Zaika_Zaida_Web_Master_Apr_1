@@ -1,13 +1,16 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
 @import "styles/fonts";
 @import "styles/variables";
 @import "tailwindcss";
 
 @theme {
     --font-helvetica: "Helvetica Neue", sans-serif;
+    --font-poppins: "Poppins", sans-serif;
 }
 
 :root {
     --font-helvetica: "Helvetica Neue", sans-serif;
+    --font-poppins: "Poppins", sans-serif;
     --primary-red: #{$primary-red};
     --secondary-brown: #{$secondary-brown};
     --white: #{$white};
@@ -15,6 +18,12 @@
     --dark-grey: #{$dark-grey};
     --light-grey: #{$light-grey};
     --black: #{$black};
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
 body {
