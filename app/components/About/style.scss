@@ -109,7 +109,7 @@
 
 // ── Description ──────────────────────────────────────────────
 .description-container {
-    max-width: 650px;
+    max-width: 800px;
 
     p {
         color: #F5F5F5;
@@ -130,7 +130,7 @@
     display: flex;
     width: 100%;
     gap: 1.6rem;
-    height: 400px; // matches Figma proportions
+    height: 520px; // ~500px at 1920×1080
 
     .left-image,
     .right-image {
@@ -167,7 +167,7 @@
     }
 
     .image-section-container {
-        height: 360px;
+        height: 440px;
     }
 }
 
@@ -189,7 +189,7 @@
     }
 
     .image-section-container {
-        height: 320px;
+        height: 380px;
     }
 
     .description-container p {
@@ -234,13 +234,13 @@
 
         .left-image {
             flex: none;
-            height: 280px;
+            height: 320px;
             width: 100%;
         }
 
         .right-image {
             flex: none;
-            height: 200px;
+            height: 240px;
             width: 100%;
         }
     }
