@@ -1,0 +1,324 @@
+@import "../../styles/variables";
+
+// ============================================================
+// MENU SECTION — all class names prefixed with "ms-" to
+// prevent any collisions with other section stylesheets
+// ============================================================
+
+.ms-outer {
+    background-color: $dark-grey;
+    width: 100%;
+}
+
+.ms-inner {
+    display: flex;
+    flex-direction: column;
+    padding-top: 4rem;
+    padding-bottom: 4rem;
+    gap: 3rem;
+}
+
+// ── Title row ──────────────────────────────────────────────
+.ms-title-row {
+    display: grid;
+    grid-template-columns: 2fr 3fr;
+    align-items: end;
+    gap: 4rem;
+    width: 100%;
+}
+
+.ms-title-left {
+    h2 {
+        margin: 0;
+        color: $white;
+        font-family: "Helvetica Neue", $font-helvetica;
+        font-size: 60px;
+        font-weight: 400;
+        line-height: normal;
+        text-transform: capitalize;
+    }
+}
+
+.ms-title-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 1rem;
+}
+
+.ms-explore-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 17px;
+    padding: 13px 18px;
+    width: fit-content;
+    border-radius: 9999px;
+    background: transparent;
+    border: 1.5px solid rgba(255, 255, 255, 0.55);
+    cursor: pointer;
+    transition: background 0.3s ease, border-color 0.3s ease;
+
+    color: $white;
+    font-family: "Poppins", var(--font-poppins), sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: normal;
+
+    img {
+        width: 19px;
+        height: 19px;
+        object-fit: contain;
+        flex-shrink: 0;
+    }
+
+    &:hover {
+        background: rgba(255, 255, 255, 0.10);
+        border-color: $white;
+    }
+}
+
+.ms-subtext {
+    margin: 0;
+    color: #F5F5F5;
+    font-family: "SF Pro Display", "Helvetica Neue", sans-serif;
+    font-size: 20px;
+    font-weight: 300;
+    line-height: 31px;
+    max-width: 560px;
+    text-align: right;
+}
+
+// ── Slider wrapper ─────────────────────────────────────────
+.ms-slider-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.ms-arrow {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(255, 255, 255, 0.40);
+    background: transparent;
+    cursor: pointer;
+    transition: background 0.25s ease, border-color 0.25s ease, opacity 0.25s ease;
+    color: $white;
+
+    svg {
+        display: block;
+    }
+
+    &:hover:not(.disabled) {
+        background: rgba(255, 255, 255, 0.10);
+        border-color: rgba(255, 255, 255, 0.80);
+    }
+
+    &.disabled {
+        opacity: 0.25;
+        cursor: default;
+    }
+}
+
+// ── Embla carousel ─────────────────────────────────────────
+.ms-embla {
+    overflow: hidden;
+    width: 100%;
+    cursor: grab;
+
+    &:active {
+        cursor: grabbing;
+    }
+}
+
+.ms-embla-track {
+    display: flex;
+    gap: 3rem;
+    user-select: none;
+    -webkit-touch-callout: none;
+    touch-action: pan-y pinch-zoom;
+}
+
+// ── Card — 370×302px image at 1920×1080 ────────────────────
+.ms-card {
+    flex: 0 0 370px;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+
+    .ms-card-img {
+        position: relative;
+        width: 370px;
+        height: 302px;
+        border-radius: 10px;
+        overflow: hidden;
+        flex-shrink: 0;
+
+        img {
+            object-fit: cover;
+        }
+    }
+
+    .ms-card-text {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+
+        h5 {
+            margin: 0;
+            color: $white;
+            font-family: "Poppins", var(--font-poppins), sans-serif;
+            font-size: 25px;
+            font-weight: 500;
+            line-height: normal;
+        }
+
+        p {
+            margin: 0;
+            color: #F5F5F5;
+            font-family: "SF Pro Display", "Helvetica Neue", sans-serif;
+            font-size: 18px;
+            font-weight: 300;
+            line-height: 31px;
+        }
+    }
+}
+
+// ============================================================
+// RESPONSIVE
+// ============================================================
+
+@media (max-width: 1280px) {
+    .ms-title-left h2 {
+        font-size: 48px;
+    }
+
+    .ms-card {
+        flex: 0 0 300px;
+
+        .ms-card-img {
+            width: 300px;
+            height: 244px;
+        }
+    }
+
+    .ms-embla-track {
+        gap: 2rem;
+    }
+}
+
+@media (max-width: 1024px) {
+    .ms-title-row {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+        align-items: start;
+    }
+
+    .ms-title-right {
+        align-items: flex-start; // stacked layout — align left
+    }
+
+    .ms-title-left h2 {
+        font-size: 40px;
+    }
+
+    .ms-subtext {
+        font-size: 17px;
+        max-width: 100%;
+    }
+
+    .ms-card {
+        flex: 0 0 260px;
+
+        .ms-card-img {
+            width: 260px;
+            height: 212px;
+        }
+
+        .ms-card-text h5 {
+            font-size: 21px;
+        }
+
+        .ms-card-text p {
+            font-size: 15px;
+            line-height: 26px;
+        }
+    }
+
+    .ms-embla-track {
+        gap: 1.5rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .ms-inner {
+        padding-top: 3rem;
+        padding-bottom: 3rem;
+        gap: 2rem;
+    }
+
+    .ms-title-left h2 {
+        font-size: 34px;
+    }
+
+    .ms-card {
+        flex: 0 0 220px;
+
+        .ms-card-img {
+            width: 220px;
+            height: 180px;
+        }
+
+        .ms-card-text h5 {
+            font-size: 18px;
+        }
+
+        .ms-card-text p {
+            font-size: 13px;
+            line-height: 22px;
+        }
+    }
+
+    .ms-embla-track {
+        gap: 1.25rem;
+    }
+
+    .ms-arrow {
+        width: 36px;
+        height: 36px;
+    }
+}
+
+@media (max-width: 480px) {
+    .ms-title-left h2 {
+        font-size: 28px;
+    }
+
+    .ms-explore-btn {
+        font-size: 14px;
+        padding: 10px 14px;
+    }
+
+    .ms-card {
+        flex: 0 0 180px;
+
+        .ms-card-img {
+            width: 180px;
+            height: 148px;
+        }
+
+        .ms-card-text h5 {
+            font-size: 16px;
+        }
+
+        .ms-card-text p {
+            font-size: 12px;
+            line-height: 20px;
+        }
+    }
+}
