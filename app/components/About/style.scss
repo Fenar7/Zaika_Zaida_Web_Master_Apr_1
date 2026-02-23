@@ -1,0 +1,283 @@
+@import "../../styles/variables";
+
+// ============================================================
+// ABOUT SECTION
+// ============================================================
+
+.about-section-container {
+    background-color: $secondary-brown; // #410907 — the deep burgundy from Figma
+    width: 100%;
+}
+
+.about-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 4rem;
+    padding-bottom: 4rem;
+    gap: 2.5rem;
+}
+
+// ============================================================
+// HEADING SECTION
+// ============================================================
+.heading-section-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.25rem;
+    width: 100%;
+    text-align: center;
+}
+
+// ── Title block ──────────────────────────────────────────────
+.title-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.title-line {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.85rem;
+    flex-wrap: wrap;
+}
+
+// Regular (non-italic) heading text — Figma: weight 400, not italic
+.title-regular {
+    color: $white;
+    font-family: "Helvetica Neue", $font-helvetica;
+    font-size: 60px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+}
+
+// Mixed text line ("the" normal + "place you return to.." italic)
+.title-mixed {
+    color: $white;
+    font-family: "Helvetica Neue", $font-helvetica;
+    font-size: 60px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+
+    em {
+        font-style: italic; // Figma: italic weight 400
+        font-family: inherit;
+        font-size: inherit;
+        font-weight: inherit;
+    }
+}
+
+// ── Pill food images inline in the heading ──────────────────
+.pill-image {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 9999px;
+    overflow: hidden;
+    flex-shrink: 0;
+
+    img {
+        display: block;
+        border-radius: 9999px;
+    }
+
+    &.pill-right {
+
+        // sits at end of line 1
+        img {
+            width: 160px;
+            height: 55px;
+            object-fit: cover;
+        }
+    }
+
+    &.pill-left {
+
+        // sits at start of line 2
+        img {
+            width: 160px;
+            height: 55px;
+            object-fit: cover;
+        }
+    }
+}
+
+// ── Description ──────────────────────────────────────────────
+.description-container {
+    max-width: 650px;
+
+    p {
+        color: #F5F5F5;
+        text-align: center;
+        font-family: "SF Pro Display", "Helvetica Neue", sans-serif;
+        font-size: 20px;
+        font-style: normal;
+        font-weight: 300;
+        line-height: normal;
+        margin: 0;
+    }
+}
+
+// ============================================================
+// IMAGE SECTION — 60/40 split
+// ============================================================
+.image-section-container {
+    display: flex;
+    width: 100%;
+    gap: 1.6rem;
+    height: 400px; // matches Figma proportions
+
+    .left-image,
+    .right-image {
+        position: relative;
+        overflow: hidden;
+        border-radius: 12px;
+        flex-shrink: 0;
+
+        img {
+            object-fit: cover;
+            object-position: center;
+        }
+    }
+
+    .left-image {
+        flex: 6; // 60%
+    }
+
+    .right-image {
+        flex: 4; // 40%
+    }
+}
+
+// ============================================================
+// RESPONSIVE
+// ============================================================
+
+// ── ≤ 1280px ──
+@media (max-width: 1280px) {
+
+    .title-regular,
+    .title-mixed {
+        font-size: 52px;
+    }
+
+    .image-section-container {
+        height: 360px;
+    }
+}
+
+// ── ≤ 1024px ──
+@media (max-width: 1024px) {
+
+    .title-regular,
+    .title-mixed {
+        font-size: 44px;
+    }
+
+    .pill-image {
+
+        &.pill-right img,
+        &.pill-left img {
+            width: 130px;
+            height: 46px;
+        }
+    }
+
+    .image-section-container {
+        height: 320px;
+    }
+
+    .description-container p {
+        font-size: 17px;
+    }
+}
+
+// ── ≤ 768px — Stack images ──
+@media (max-width: 768px) {
+    .about-section {
+        padding-top: 3rem;
+        padding-bottom: 3rem;
+        gap: 2rem;
+    }
+
+    .title-regular,
+    .title-mixed {
+        font-size: 34px;
+    }
+
+    .pill-image {
+
+        &.pill-right img,
+        &.pill-left img {
+            width: 100px;
+            height: 38px;
+        }
+    }
+
+    .description-container {
+        max-width: 100%;
+
+        p {
+            font-size: 15px;
+        }
+    }
+
+    .image-section-container {
+        flex-direction: column;
+        height: auto;
+        gap: 1rem;
+
+        .left-image {
+            flex: none;
+            height: 280px;
+            width: 100%;
+        }
+
+        .right-image {
+            flex: none;
+            height: 200px;
+            width: 100%;
+        }
+    }
+}
+
+// ── ≤ 480px ──
+@media (max-width: 480px) {
+
+    .title-regular,
+    .title-mixed {
+        font-size: 28px;
+    }
+
+    .title-line {
+        gap: 0.5rem;
+    }
+
+    .pill-image {
+
+        &.pill-right img,
+        &.pill-left img {
+            width: 80px;
+            height: 30px;
+        }
+    }
+
+    .description-container p {
+        font-size: 13px;
+    }
+
+    .image-section-container {
+        .left-image {
+            height: 220px;
+        }
+
+        .right-image {
+            height: 160px;
+        }
+    }
+}
