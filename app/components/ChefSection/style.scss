@@ -13,6 +13,9 @@
 .cs-outer {
     background-color: $secondary-brown;
     width: 100%;
+    min-height: 85vh;
+    display: flex;
+    align-items: center; // vertically centre the inner grid within the section
 }
 
 // ── Inner two-column grid ───────────────────────────────────
@@ -22,7 +25,7 @@
     align-items: stretch;
     gap: 4.5rem;
     padding-inline: max(3rem, 10vw);
-    padding-top: 3.5rem;
+    padding-top: 4rem;
     padding-bottom: 4rem;
 }
 
@@ -38,10 +41,18 @@
 }
 
 // ── Content column ──────────────────────────────────────────
+// Two-group layout: group 1 (title/subtext/btn) at top,
+// group 2 (chef byline) pushed to bottom via space-between.
 .cs-content {
     display: flex;
     flex-direction: column;
-    justify-content: center;
+    justify-content: space-between;
+}
+
+// Group 1 — title + paragraph + button
+.cs-main {
+    display: flex;
+    flex-direction: column;
     gap: 1.75rem;
 }
 
@@ -68,7 +79,7 @@
     font-size: 20px;
     font-weight: 300;
     line-height: 31px;
-    max-width: 600px;
+    max-width: 460px; // narrower than title — matches Figma proportions
 }
 
 // ── CTA button — same pill style as SectionTitle ────────────
@@ -109,7 +120,7 @@
     display: flex;
     flex-direction: column;
     gap: 0.3rem;
-    margin-top: auto; // push to bottom of flex column — creates Figma's visual gap above it
+    // space-between on .cs-content naturally pushes this to the bottom
 }
 
 .cs-chef-name {
