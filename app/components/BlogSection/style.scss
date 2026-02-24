@@ -1,0 +1,158 @@
+@import "../../styles/variables";
+
+// ============================================================
+// BLOG SECTION — all "bs-" prefixed
+//
+// Layout:
+//   .bs-outer      → full-width section, secondary-brown bg
+//   .bs-header     → wraps SectionTitle (inherits its padding)
+//   .bs-grid       → 3-column card grid
+//   .bs-card       → each blog card (image + date badge + body)
+// ============================================================
+
+.bs-outer {
+    background-color: $secondary-brown;
+    width: 100%;
+    padding-bottom: 5rem;
+}
+
+// ── Header — reuse SectionTitle; override padding to match site gutter ──
+.bs-header {
+    padding-inline: max(3rem, 10vw);
+    padding-top: 4rem;
+    padding-bottom: 3rem;
+}
+
+// ── Three-column blog card grid ──────────────────────────────
+.bs-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    padding-inline: max(3rem, 10vw);
+}
+
+// ── Individual blog card ─────────────────────────────────────
+.bs-card {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    cursor: pointer;
+
+    &:hover .bs-card-img-wrap img {
+        transform: scale(1.04);
+    }
+}
+
+// Image wrapper — 16:9-ish aspect ratio, ~370px at desktop
+.bs-card-img-wrap {
+    position: relative;
+    width: 100%;
+    // 552×370 ≈ 67% height ratio
+    aspect-ratio: 552 / 370;
+    border-radius: 1.0625rem; // 17px — matches site card radius
+    overflow: hidden;
+    background-color: rgba(255, 255, 255, 0.05);
+
+    // Image zoom on card hover
+    img {
+        transition: transform 0.45s ease;
+    }
+}
+
+// Date badge — white pill, bottom-left of the image
+.bs-date-badge {
+    position: absolute;
+    bottom: 0.875rem;
+    left: 0.875rem;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.35rem 0.7rem;
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(4px);
+}
+
+// Date text — Figma: Poppins 17px 400 #EE5631
+.bs-date-text {
+    color: #EE5631;
+    font-family: "Poppins", var(--font-poppins), sans-serif;
+    font-size: 0.875rem; // ~14px (scales down from 17px  desktop spec via rem)
+    font-weight: 400;
+    line-height: normal;
+    white-space: nowrap;
+
+    @media (min-width: 1280px) {
+        font-size: 1.0625rem; // 17px at large desktop
+    }
+}
+
+// ── Card body (below image) ──────────────────────────────────
+.bs-card-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 0; // no inner padding — outer grid gutter handles spacing
+}
+
+// Blog card title — Figma: Helvetica Neue 29px 500
+.bs-card-title {
+    margin: 0;
+    color: $white;
+    font-family: "Helvetica Neue", $font-helvetica;
+    font-size: clamp(1.125rem, 1.75vw, 1.8125rem); // 29px at large desktop
+    font-weight: 500;
+    line-height: normal;
+}
+
+// Blog card subtext — Figma: SF Pro Display 22px 300
+.bs-card-subtext {
+    margin: 0;
+    color: #F5F5F5;
+    font-family: "SF Pro Display", "Helvetica Neue", sans-serif;
+    font-size: clamp(0.875rem, 1.3vw, 1.375rem); // 22px at large desktop
+    font-weight: 300;
+    line-height: normal;
+}
+
+// ============================================================
+// RESPONSIVE
+// ============================================================
+
+@media (max-width: 1280px) {
+    .bs-grid {
+        gap: 1.25rem;
+    }
+}
+
+@media (max-width: 1024px) {
+    .bs-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.25rem;
+    }
+
+    .bs-header {
+        padding-bottom: 2.5rem;
+    }
+
+    .bs-outer {
+        padding-bottom: 4rem;
+    }
+}
+
+@media (max-width: 640px) {
+    .bs-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .bs-outer {
+        padding-bottom: 3rem;
+    }
+
+    .bs-header {
+        padding-top: 2.5rem;
+        padding-bottom: 2rem;
+    }
+}
