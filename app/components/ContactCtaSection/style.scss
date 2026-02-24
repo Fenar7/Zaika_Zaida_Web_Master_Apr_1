@@ -2,11 +2,6 @@
 
 // ============================================================
 // CONTACT CTA SECTION — all "cta-" prefixed
-//
-// Layout:
-//   .cta-outer  → page gutter + bottom padding (secondary-brown bg)
-//   .cta-card   → rounded card (29px), full-bleed bg image + overlay
-//   .cta-content → bottom row: left (eyebrow+title) | right (subtext+btns)
 // ============================================================
 
 .cta-outer {
@@ -16,16 +11,16 @@
     padding-bottom: 5rem;
 }
 
-// ── The CTA card ─────────────────────────────────────────────
+// ── Card — compact rounded image card (29px radius) ──────────
 .cta-card {
     position: relative;
     width: 100%;
-    min-height: 18rem; // ~288px — compact hero-card height
-    border-radius: 1.8125rem; // 29px per Figma desktop spec
+    min-height: 60vh;
+    border-radius: 1.8125rem; // 29px
     overflow: hidden;
     display: flex;
     flex-direction: column;
-    justify-content: flex-end; // push content to bottom
+    justify-content: flex-end;
 }
 
 // Full-cover background image
@@ -40,15 +35,15 @@
     }
 }
 
-// Dark gradient — heavier on the bottom where text lives
+// Gradient — dark at bottom where content lives
 .cta-overlay {
     position: absolute;
     inset: 0;
     z-index: 1;
     background: linear-gradient(to bottom,
-            rgba(0, 0, 0, 0.08) 0%,
-            rgba(0, 0, 0, 0.30) 40%,
-            rgba(0, 0, 0, 0.72) 100%);
+            rgba(0, 0, 0, 0.05) 0%,
+            rgba(0, 0, 0, 0.25) 40%,
+            rgba(0, 0, 0, 0.68) 100%);
 }
 
 // ── Bottom content row ───────────────────────────────────────
@@ -59,87 +54,94 @@
     align-items: flex-end;
     justify-content: space-between;
     gap: 2rem;
-    padding: 2.25rem 2.5rem; // inner card padding
+    padding: 1.875rem 2.5rem; // compact inner padding
 }
 
 // ── Left — eyebrow + title ───────────────────────────────────
 .cta-left {
     display: flex;
     flex-direction: column;
-    gap: 0.5rem;
+    gap: 0.4rem;
     flex: 1;
 }
 
+// Figma: Poppins 16px 400 white
 .cta-eyebrow {
     display: block;
-    color: rgba(255, 255, 255, 0.70);
+    color: $white;
     font-family: "Poppins", var(--font-poppins), sans-serif;
-    font-size: 0.9375rem; // ~15px
-    font-weight: 300;
+    font-size: 1rem; // 16px
+    font-weight: 400;
+    font-style: normal;
     line-height: normal;
-    letter-spacing: 0.02em;
 }
 
-// Large white title — same weight/family as other headings
+// Figma: Helvetica Neue 60px 400 white
 .cta-title {
     margin: 0;
     color: $white;
     font-family: "Helvetica Neue", $font-helvetica;
-    font-size: clamp(1.75rem, 3.25vw, 3.25rem); // ~52px at 1920px
-    font-weight: 700;
-    line-height: 1.08;
+    font-size: clamp(1.875rem, 3.5vw, 3.75rem); // 60px at 1920px
+    font-weight: 400;
+    font-style: normal;
+    line-height: normal;
 }
 
-// ── Right — subtext + two buttons ───────────────────────────
+// ── Right — subtext + buttons ────────────────────────────────
 .cta-right {
     display: flex;
     flex-direction: column;
     align-items: flex-end;
-    gap: 1.25rem;
+    gap: 1rem;
     flex-shrink: 0;
-    max-width: 28rem;
+    max-width: 26rem;
 }
 
 .cta-subtext {
     margin: 0;
     color: #F5F5F5;
     font-family: "SF Pro Display", "Helvetica Neue", sans-serif;
-    font-size: clamp(0.875rem, 1vw, 1.125rem); // ~18px at 1920px
+    font-size: clamp(0.875rem, 1vw, 1.0625rem);
     font-weight: 300;
     line-height: 1.6;
     text-align: right;
 }
 
-// ── Button row ───────────────────────────────────────────────
+// ── Button row — exact Hero pill styling ─────────────────────
 .cta-buttons {
     display: flex;
     align-items: center;
     gap: 0.875rem;
 }
 
-// Shared button base
+// Shared pill base — mirrors Hero button base
 .cta-btn {
     display: flex;
     align-items: center;
-    gap: 0.6rem;
-    padding: 0.75rem 1.25rem;
+    justify-content: center;
+    gap: 17px;
+    padding: 13px 20px;
     border-radius: 9999px;
-    font-family: "Poppins", var(--font-poppins), sans-serif;
-    font-size: 0.9375rem;
-    font-weight: 500;
-    line-height: normal;
     cursor: pointer;
     transition: background 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+    font-family: "Poppins", var(--font-poppins), sans-serif;
+    font-size: 1rem; // 16px
+    font-weight: 500;
+    font-style: normal;
+    line-height: normal;
+    color: $white;
 
     svg {
+        width: 19px;
+        height: 19px;
+        aspect-ratio: 1 / 1;
         flex-shrink: 0;
     }
 
-    // ── Outline variant (Menu button) ──
+    // Menu — transparent + faint white border (mirrors Hero .btn-menu)
     &--outline {
         background: transparent;
-        border: 1.5px solid rgba(255, 255, 255, 0.60);
-        color: $white;
+        border: 1.5px solid rgba(255, 255, 255, 0.55);
 
         &:hover {
             background: rgba(255, 255, 255, 0.12);
@@ -147,15 +149,14 @@
         }
     }
 
-    // ── Filled orange variant (Contact us) ──
+    // Contact us — red filled (mirrors Hero .btn-contact using $primary-red)
     &--filled {
-        background: #EE5631;
-        border: 1.5px solid #EE5631;
-        color: $white;
+        background: $primary-red;
+        border: 1.5px solid $primary-red;
 
         &:hover {
-            background: darken(#EE5631, 8%);
-            border-color: darken(#EE5631, 8%);
+            background: #c8151c;
+            border-color: #c8151c;
         }
     }
 }
@@ -164,11 +165,18 @@
 // RESPONSIVE
 // ============================================================
 
+@media (max-width: 1280px) {
+    .cta-card {
+        min-height: 13rem;
+    }
+}
+
 @media (max-width: 1024px) {
     .cta-content {
         flex-direction: column;
         align-items: flex-start;
-        padding: 1.75rem 2rem;
+        gap: 1.25rem;
+        padding: 1.5rem 1.75rem;
     }
 
     .cta-right {
@@ -181,41 +189,41 @@
     }
 
     .cta-card {
-        min-height: 22rem;
+        min-height: 20rem;
+        border-radius: 1.125rem;
     }
 }
 
 @media (max-width: 768px) {
     .cta-outer {
-        padding-bottom: 3.5rem;
-        padding-top: 1.5rem;
+        padding-top: 1rem;
+        padding-bottom: 3rem;
     }
 
     .cta-card {
-        min-height: 24rem;
-        border-radius: 1rem;
+        min-height: 22rem;
+        border-radius: 0.875rem;
     }
 
     .cta-content {
-        padding: 1.5rem;
-        gap: 1.25rem;
+        padding: 1.25rem 1.25rem;
     }
 
     .cta-btn {
         font-size: 0.875rem;
-        padding: 0.65rem 1rem;
+        padding: 11px 16px;
+        gap: 12px;
     }
 }
 
 @media (max-width: 480px) {
     .cta-buttons {
         flex-direction: column;
-        align-items: flex-start;
         width: 100%;
-    }
 
-    .cta-btn {
-        width: 100%;
-        justify-content: center;
+        .cta-btn {
+            width: 100%;
+            justify-content: center;
+        }
     }
 }
