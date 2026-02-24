@@ -4,6 +4,7 @@ import About from "./components/About/About";
 import TheZaikaZaidaWay from "./components/TheZaikaZaidaWay/TheZaikaZaidaWay";
 import MenuSection from "./components/MenuSection/MenuSection";
 import OurServices from "./components/OurServices/OurServices";
+import ChefSection from "./components/ChefSection/ChefSection";
 
 export default function Home() {
   return (
@@ -14,6 +15,7 @@ export default function Home() {
       <TheZaikaZaidaWay />
       <MenuSection />
       <OurServices />
+      <ChefSection />
     </div>
   );
 }
