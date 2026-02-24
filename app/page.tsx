@@ -7,6 +7,7 @@ import OurServices from "./components/OurServices/OurServices";
 import ChefSection from "./components/ChefSection/ChefSection";
 import SpecialDishes from "./components/SpecialDishes/SpecialDishes";
 import BlogSection from "./components/BlogSection/BlogSection";
+import ContactCtaSection from "./components/ContactCtaSection/ContactCtaSection";
 
 export default function Home() {
   return (
@@ -20,6 +21,7 @@ export default function Home() {
       <ChefSection />
       <SpecialDishes />
       <BlogSection/>
+      <ContactCtaSection/>
     </div>
   );
 }

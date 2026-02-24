@@ -1,0 +1,221 @@
+@import "../../styles/variables";
+
+// ============================================================
+// CONTACT CTA SECTION — all "cta-" prefixed
+//
+// Layout:
+//   .cta-outer  → page gutter + bottom padding (secondary-brown bg)
+//   .cta-card   → rounded card (29px), full-bleed bg image + overlay
+//   .cta-content → bottom row: left (eyebrow+title) | right (subtext+btns)
+// ============================================================
+
+.cta-outer {
+    background-color: $secondary-brown;
+    padding-inline: max(3rem, 10vw);
+    padding-top: 2rem;
+    padding-bottom: 5rem;
+}
+
+// ── The CTA card ─────────────────────────────────────────────
+.cta-card {
+    position: relative;
+    width: 100%;
+    min-height: 18rem; // ~288px — compact hero-card height
+    border-radius: 1.8125rem; // 29px per Figma desktop spec
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end; // push content to bottom
+}
+
+// Full-cover background image
+.cta-bg-img {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+
+    img {
+        object-fit: cover;
+        object-position: center;
+    }
+}
+
+// Dark gradient — heavier on the bottom where text lives
+.cta-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(to bottom,
+            rgba(0, 0, 0, 0.08) 0%,
+            rgba(0, 0, 0, 0.30) 40%,
+            rgba(0, 0, 0, 0.72) 100%);
+}
+
+// ── Bottom content row ───────────────────────────────────────
+.cta-content {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 2rem;
+    padding: 2.25rem 2.5rem; // inner card padding
+}
+
+// ── Left — eyebrow + title ───────────────────────────────────
+.cta-left {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    flex: 1;
+}
+
+.cta-eyebrow {
+    display: block;
+    color: rgba(255, 255, 255, 0.70);
+    font-family: "Poppins", var(--font-poppins), sans-serif;
+    font-size: 0.9375rem; // ~15px
+    font-weight: 300;
+    line-height: normal;
+    letter-spacing: 0.02em;
+}
+
+// Large white title — same weight/family as other headings
+.cta-title {
+    margin: 0;
+    color: $white;
+    font-family: "Helvetica Neue", $font-helvetica;
+    font-size: clamp(1.75rem, 3.25vw, 3.25rem); // ~52px at 1920px
+    font-weight: 700;
+    line-height: 1.08;
+}
+
+// ── Right — subtext + two buttons ───────────────────────────
+.cta-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 1.25rem;
+    flex-shrink: 0;
+    max-width: 28rem;
+}
+
+.cta-subtext {
+    margin: 0;
+    color: #F5F5F5;
+    font-family: "SF Pro Display", "Helvetica Neue", sans-serif;
+    font-size: clamp(0.875rem, 1vw, 1.125rem); // ~18px at 1920px
+    font-weight: 300;
+    line-height: 1.6;
+    text-align: right;
+}
+
+// ── Button row ───────────────────────────────────────────────
+.cta-buttons {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+}
+
+// Shared button base
+.cta-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.75rem 1.25rem;
+    border-radius: 9999px;
+    font-family: "Poppins", var(--font-poppins), sans-serif;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    line-height: normal;
+    cursor: pointer;
+    transition: background 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+
+    svg {
+        flex-shrink: 0;
+    }
+
+    // ── Outline variant (Menu button) ──
+    &--outline {
+        background: transparent;
+        border: 1.5px solid rgba(255, 255, 255, 0.60);
+        color: $white;
+
+        &:hover {
+            background: rgba(255, 255, 255, 0.12);
+            border-color: $white;
+        }
+    }
+
+    // ── Filled orange variant (Contact us) ──
+    &--filled {
+        background: #EE5631;
+        border: 1.5px solid #EE5631;
+        color: $white;
+
+        &:hover {
+            background: darken(#EE5631, 8%);
+            border-color: darken(#EE5631, 8%);
+        }
+    }
+}
+
+// ============================================================
+// RESPONSIVE
+// ============================================================
+
+@media (max-width: 1024px) {
+    .cta-content {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 1.75rem 2rem;
+    }
+
+    .cta-right {
+        align-items: flex-start;
+        max-width: 100%;
+    }
+
+    .cta-subtext {
+        text-align: left;
+    }
+
+    .cta-card {
+        min-height: 22rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .cta-outer {
+        padding-bottom: 3.5rem;
+        padding-top: 1.5rem;
+    }
+
+    .cta-card {
+        min-height: 24rem;
+        border-radius: 1rem;
+    }
+
+    .cta-content {
+        padding: 1.5rem;
+        gap: 1.25rem;
+    }
+
+    .cta-btn {
+        font-size: 0.875rem;
+        padding: 0.65rem 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .cta-buttons {
+        flex-direction: column;
+        align-items: flex-start;
+        width: 100%;
+    }
+
+    .cta-btn {
+        width: 100%;
+        justify-content: center;
+    }
+}
