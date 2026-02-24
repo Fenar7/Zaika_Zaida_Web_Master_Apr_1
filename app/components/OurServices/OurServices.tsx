@@ -14,6 +14,22 @@ const services = [
       'Signature chicken specials, Malabar classics, and bold infused favourites—crafted for depth, aroma, and a clean finish.',
     buttonLabel: 'Connect With Us',
   },
+  {
+    id: 2,
+    image: '/images/about-image-1.png', // replace with final service image
+    title: 'Weddings & Destination Celebrations',
+    description:
+      'Signature chicken specials, Malabar classics, and bold infused favourites—crafted for depth, aroma, and a clean finish.',
+    buttonLabel: 'Connect With Us',
+  },
+  {
+    id: 3,
+    image: '/images/about-image-1.png', // replace with final service image
+    title: 'Weddings & Destination Celebrations',
+    description:
+      'Signature chicken specials, Malabar classics, and bold infused favourites—crafted for depth, aroma, and a clean finish.',
+    buttonLabel: 'Connect With Us',
+  },
 ]
 
 const OurServices = () => {

@@ -59,81 +59,13 @@
     }
 }
 
-// ── Title wrapper — centred via symmetric gutter padding ────
+// ── Title wrapper ─────────────────────────────────────────
+// Adds symmetric gutter padding (same as slider) so SectionTitle content
+// is horizontally aligned with the first slider card.
 .ms-title-wrap {
     width: 100%;
     padding-left: var(--ms-gutter);
     padding-right: var(--ms-gutter);
-}
-
-// ── Title row grid ─────────────────────────────────────────
-.ms-title-row {
-    display: grid;
-    grid-template-columns: 2fr 3fr;
-    align-items: end;
-    gap: 4rem;
-    width: 100%;
-}
-
-.ms-title-left {
-    h2 {
-        margin: 0;
-        color: $white;
-        font-family: "Helvetica Neue", $font-helvetica;
-        font-size: 60px;
-        font-weight: 400;
-        line-height: normal;
-        text-transform: capitalize;
-    }
-}
-
-.ms-title-right {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    gap: 1rem;
-}
-
-.ms-explore-btn {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 17px;
-    padding: 13px 18px;
-    width: fit-content;
-    border-radius: 9999px;
-    background: transparent;
-    border: 1.5px solid rgba(255, 255, 255, 0.55);
-    cursor: pointer;
-    transition: background 0.3s ease, border-color 0.3s ease;
-    color: $white;
-    font-family: "Poppins", var(--font-poppins), sans-serif;
-    font-size: 16px;
-    font-weight: 500;
-    line-height: normal;
-
-    img {
-        width: 19px;
-        height: 19px;
-        object-fit: contain;
-        flex-shrink: 0;
-    }
-
-    &:hover {
-        background: rgba(255, 255, 255, 0.10);
-        border-color: $white;
-    }
-}
-
-.ms-subtext {
-    margin: 0;
-    color: #F5F5F5;
-    font-family: "SF Pro Display", "Helvetica Neue", sans-serif;
-    font-size: 20px;
-    font-weight: 300;
-    line-height: 31px;
-    max-width: 560px;
-    text-align: right;
 }
 
 // ── Slider section — left-padded to align with title ───────
