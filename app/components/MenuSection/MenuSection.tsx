@@ -3,6 +3,7 @@
 import React, { useCallback, useEffect, useState } from 'react'
 import useEmblaCarousel from 'embla-carousel-react'
 import Image from 'next/image'
+import SectionTitle from '../SectionTitle/SectionTitle'
 import './style.scss'
 
 const menuItems = [
@@ -67,34 +68,17 @@ const MenuSection = () => {
     return (
         <div className="ms-outer">
 
-            {/* ── Title row — centred via --ms-gutter padding in SCSS ── */}
+            {/* ── Title row (reusable SectionTitle) ── */}
             <div className="ms-title-wrap">
-                <div className="ms-title-row">
-                    <div className="ms-title-left">
-                        <h2>Explore our seasonal menu</h2>
-                    </div>
-
-                    <div className="ms-title-right">
-                        <button className="ms-explore-btn" aria-label="Explore Menu">
-                            Explore Menu
-                            <Image
-                                src="/images/right-arrow-icon.png"
-                                alt=""
-                                width={19}
-                                height={19}
-                                style={{ objectFit: 'contain' }}
-                            />
-                        </button>
-                        <p className="ms-subtext">
-                            Signature chicken specials, Malabar classics, and bold infused favourites—crafted for depth, aroma, and a clean finish.
-                        </p>
-                    </div>
-                </div>
+                <SectionTitle
+                    heading="Explore our seasonal menu"
+                    buttonLabel="Explore Menu"
+                    subtext="Signature chicken specials, Malabar classics, and bold infused favourites—crafted for depth, aroma, and a clean finish."
+                />
             </div>
 
             {/* ── Slider — full-width, extends past container right edge ── */}
             <div className="ms-slider-section">
-                {/* Embla root */}
                 <div className="ms-embla" ref={emblaRef}>
                     <div className="ms-embla-track">
                         {menuItems.map((item) => (
@@ -116,7 +100,7 @@ const MenuSection = () => {
                     </div>
                 </div>
 
-                {/* Arrows — absolutely positioned over the slider */}
+                {/* Navigation arrows */}
                 <button
                     className={`ms-arrow ms-arrow--prev ${!canScrollPrev ? 'disabled' : ''}`}
                     onClick={scrollPrev}

@@ -1,0 +1,274 @@
+@import "../../styles/variables";
+
+// ============================================================
+// OUR SERVICES SECTION
+// All "os-" prefixed to avoid global collisions
+//
+// Structure:
+//   .os-section        — outer wrapper, no overflow hidden (cards are full-bleed)
+//   .os-title-area     — burgundy bg header with SectionTitle
+//   .os-cards          — vertical stack of full-width service cards
+//   .os-card           — individual card: image + overlay + bottom content
+// ============================================================
+
+// ── Gutter variable (matches Tailwind container centering) ──
+.os-section {
+    --os-gutter: max(0px, calc((100vw - 1536px) / 2));
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+@media (max-width: 1535px) {
+    .os-section {
+        --os-gutter: max(0px, calc((100vw - 1280px) / 2));
+    }
+}
+
+@media (max-width: 1279px) {
+    .os-section {
+        --os-gutter: max(0px, calc((100vw - 1024px) / 2));
+    }
+}
+
+@media (max-width: 1023px) {
+    .os-section {
+        --os-gutter: max(0px, calc((100vw - 768px) / 2));
+    }
+}
+
+@media (max-width: 767px) {
+    .os-section {
+        --os-gutter: max(0px, calc((100vw - 640px) / 2));
+    }
+}
+
+@media (max-width: 639px) {
+    .os-section {
+        --os-gutter: 1rem;
+    }
+}
+
+// ── Title area ──────────────────────────────────────────────
+.os-title-area {
+    background-color: $secondary-brown; // #410907 deep burgundy
+    width: 100%;
+    padding-top: 3.5rem;
+    padding-bottom: 3.5rem;
+    // Symmetric gutters centre the SectionTitle content
+    padding-left: var(--os-gutter);
+    padding-right: var(--os-gutter);
+}
+
+// ── Cards stack ─────────────────────────────────────────────
+.os-cards {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+// ── Individual service card ─────────────────────────────────
+.os-card {
+    position: relative;
+    width: 100%;
+    height: 560px; // Figma desktop: full-width, ~540-580px tall
+    overflow: hidden;
+    background-color: #1a0a08; // fallback while image loads
+
+    // ── Image fill ──
+    .os-card-img {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+
+        img {
+            object-fit: cover;
+            object-position: center;
+        }
+    }
+
+    // ── Bottom gradient overlay ──
+    .os-card-overlay {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        // Strong gradient from the bottom so text is always legible
+        background: linear-gradient(to top,
+                rgba(10, 5, 3, 0.80) 0%,
+                rgba(10, 5, 3, 0.40) 40%,
+                transparent 70%);
+    }
+
+    // ── Bottom content row ──
+    .os-card-content {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 2;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        align-items: end;
+        gap: 3rem;
+        padding: 2.5rem var(--os-gutter);
+    }
+
+    // Left — card title
+    .os-card-left {
+        display: flex;
+        align-items: flex-end;
+    }
+
+    .os-card-title {
+        margin: 0;
+        color: $white;
+        font-family: "Helvetica Neue", $font-helvetica;
+        font-size: 48px;
+        font-weight: 400;
+        line-height: 1.15;
+        text-transform: capitalize;
+    }
+
+    // Right — description + connect button
+    .os-card-right {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 1rem;
+    }
+
+    .os-card-desc {
+        margin: 0;
+        color: rgba(255, 255, 255, 0.85);
+        font-family: "SF Pro Display", "Helvetica Neue", sans-serif;
+        font-size: 18px;
+        font-weight: 300;
+        line-height: 31px;
+        max-width: 480px;
+        text-align: right;
+    }
+
+    .os-card-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+        padding: 12px 18px;
+        width: fit-content;
+        border-radius: 9999px;
+        background: transparent;
+        border: 1.5px solid rgba(255, 255, 255, 0.55);
+        cursor: pointer;
+        transition: background 0.3s ease, border-color 0.3s ease;
+
+        color: $white;
+        font-family: "Poppins", var(--font-poppins), sans-serif;
+        font-size: 15px;
+        font-weight: 500;
+        line-height: normal;
+
+        img {
+            width: 17px;
+            height: 17px;
+            object-fit: contain;
+            flex-shrink: 0;
+        }
+
+        &:hover {
+            background: rgba(255, 255, 255, 0.12);
+            border-color: $white;
+        }
+    }
+}
+
+// ============================================================
+// RESPONSIVE
+// ============================================================
+
+@media (max-width: 1280px) {
+    .os-card {
+        height: 500px;
+
+        .os-card-title {
+            font-size: 40px;
+        }
+
+        .os-card-desc {
+            font-size: 16px;
+            max-width: 400px;
+        }
+    }
+}
+
+@media (max-width: 1024px) {
+    .os-title-area {
+        padding-top: 3rem;
+        padding-bottom: 3rem;
+    }
+
+    .os-card {
+        height: 440px;
+
+        .os-card-content {
+            grid-template-columns: 1fr;
+            gap: 1rem;
+            padding: 2rem var(--os-gutter);
+        }
+
+        .os-card-title {
+            font-size: 34px;
+        }
+
+        .os-card-right {
+            align-items: flex-start;
+        }
+
+        .os-card-desc {
+            text-align: left;
+            max-width: 100%;
+            font-size: 15px;
+            line-height: 26px;
+        }
+    }
+}
+
+@media (max-width: 768px) {
+    .os-title-area {
+        padding-top: 2.5rem;
+        padding-bottom: 2.5rem;
+    }
+
+    .os-card {
+        height: 380px;
+
+        .os-card-title {
+            font-size: 28px;
+        }
+
+        .os-card-desc {
+            font-size: 13px;
+            line-height: 22px;
+        }
+
+        .os-card-btn {
+            font-size: 13px;
+            padding: 10px 14px;
+        }
+    }
+}
+
+@media (max-width: 480px) {
+    .os-card {
+        height: 320px;
+
+        .os-card-title {
+            font-size: 22px;
+        }
+
+        .os-card-desc {
+            display: none;
+        }
+
+        // hide desc on very small cards
+    }
+}

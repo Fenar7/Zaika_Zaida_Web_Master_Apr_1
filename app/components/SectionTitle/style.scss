@@ -1,0 +1,163 @@
+@import "../../styles/variables";
+
+// ============================================================
+// SECTION TITLE — reusable two-column heading row
+// Used by: MenuSection, OurServices, and future sections
+//
+// The PARENT section is responsible for:
+//   • background colour
+//   • horizontal padding / gutter
+//   • vertical padding
+// ============================================================
+
+// ── Two-column grid ─────────────────────────────────────────
+.st-row {
+    display: grid;
+    grid-template-columns: 2fr 3fr;
+    align-items: end;
+    gap: 4rem;
+    width: 100%;
+}
+
+// ── Left — eyebrow + heading ────────────────────────────────
+.st-left {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.st-eyebrow {
+    display: block;
+    color: rgba(255, 255, 255, 0.60);
+    font-family: "SF Pro Display", "Helvetica Neue", sans-serif;
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    line-height: normal;
+}
+
+.st-heading {
+    margin: 0;
+    color: $white;
+    font-family: "Helvetica Neue", $font-helvetica;
+    font-size: 60px;
+    font-weight: 400;
+    line-height: normal;
+    text-transform: capitalize;
+}
+
+// ── Right — button + subtext ────────────────────────────────
+.st-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 1rem;
+}
+
+// Pill CTA button (shared style across all sections)
+.st-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 17px;
+    padding: 13px 18px;
+    width: fit-content;
+    border-radius: 9999px;
+    background: transparent;
+    border: 1.5px solid rgba(255, 255, 255, 0.55);
+    cursor: pointer;
+    transition: background 0.3s ease, border-color 0.3s ease;
+
+    color: $white;
+    font-family: "Poppins", var(--font-poppins), sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: normal;
+
+    img {
+        width: 19px;
+        height: 19px;
+        object-fit: contain;
+        flex-shrink: 0;
+    }
+
+    &:hover {
+        background: rgba(255, 255, 255, 0.10);
+        border-color: $white;
+    }
+}
+
+.st-subtext {
+    margin: 0;
+    color: #F5F5F5;
+    font-family: "SF Pro Display", "Helvetica Neue", sans-serif;
+    font-size: 20px;
+    font-weight: 300;
+    line-height: 31px;
+    max-width: 560px;
+    text-align: right;
+}
+
+// ============================================================
+// RESPONSIVE — handled here so ALL consumers benefit
+// ============================================================
+
+@media (max-width: 1280px) {
+    .st-heading {
+        font-size: 50px;
+    }
+}
+
+@media (max-width: 1024px) {
+    .st-row {
+        grid-template-columns: 1fr; // stack
+        gap: 1.5rem;
+        align-items: start;
+    }
+
+    .st-right {
+        align-items: flex-start;
+    }
+
+    .st-heading {
+        font-size: 38px;
+    }
+
+    .st-subtext {
+        font-size: 17px;
+        max-width: 100%;
+        text-align: left;
+    }
+}
+
+@media (max-width: 768px) {
+    .st-heading {
+        font-size: 30px;
+    }
+
+    .st-subtext {
+        font-size: 15px;
+        line-height: 26px;
+    }
+
+    .st-btn {
+        font-size: 14px;
+        padding: 11px 15px;
+    }
+
+    .st-eyebrow {
+        font-size: 11px;
+    }
+}
+
+@media (max-width: 480px) {
+    .st-heading {
+        font-size: 26px;
+    }
+
+    .st-btn {
+        font-size: 13px;
+        padding: 9px 13px;
+    }
+}
