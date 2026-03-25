@@ -1,12 +1,114 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import Image from 'next/image';
+import { gsap } from 'gsap';
 import './style.scss';
 
 const Hero = () => {
+    const heroRef = useRef<HTMLElement | null>(null);
+
+    useEffect(() => {
+        if (!heroRef.current) return;
+
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reduceMotion) return;
+
+        const ctx = gsap.context(() => {
+            const tl = gsap.timeline({
+                defaults: { ease: 'power3.out' },
+            });
+
+            tl.set('.hero-bg img', {
+                scale: 1.18,
+                xPercent: -2,
+                transformOrigin: '50% 50%',
+            })
+                .set('.hero-overlay', {
+                    opacity: 1.18,
+                })
+                .set('.brand-line', {
+                    scaleX: 0,
+                    transformOrigin: '100% 50%',
+                })
+                .set('.brand-text', {
+                    y: 24,
+                    opacity: 0,
+                })
+                .set('.hero-title-line', {
+                    yPercent: 115,
+                    rotate: 3,
+                    opacity: 0,
+                    transformOrigin: '0% 100%',
+                })
+                .set('.hero-description-line', {
+                    yPercent: 115,
+                    opacity: 0,
+                })
+                .set('.hero-cta-buttons button', {
+                    y: 26,
+                    opacity: 0,
+                })
+                .set('.hero-watermark', {
+                    y: 30,
+                    opacity: 0,
+                })
+                .to('.hero-bg img', {
+                    scale: 1,
+                    xPercent: 0,
+                    duration: 2.2,
+                    ease: 'power2.out',
+                }, 0)
+                .to('.hero-overlay', {
+                    opacity: 1,
+                    duration: 1.8,
+                    ease: 'power2.out',
+                }, 0.05)
+                .to('.brand-line', {
+                    scaleX: 1,
+                    duration: 1.1,
+                    ease: 'power4.out',
+                }, 0.35)
+                .to('.brand-text', {
+                    y: 0,
+                    opacity: 1,
+                    duration: 0.8,
+                }, 0.5)
+                .to('.hero-title-line', {
+                    yPercent: 0,
+                    rotate: 0,
+                    opacity: 1,
+                    duration: 1.1,
+                    stagger: 0.12,
+                    ease: 'power4.out',
+                }, 0.6)
+                .to('.hero-description-line', {
+                    yPercent: 0,
+                    opacity: 1,
+                    duration: 0.9,
+                    stagger: 0.08,
+                    ease: 'power3.out',
+                }, 1.15)
+                .to('.hero-cta-buttons button', {
+                    y: 0,
+                    opacity: 1,
+                    duration: 0.8,
+                    stagger: 0.1,
+                    ease: 'power3.out',
+                }, 1.28)
+                .to('.hero-watermark', {
+                    y: 0,
+                    opacity: 0.2,
+                    duration: 1.1,
+                    ease: 'power2.out',
+                }, 1.1);
+        }, heroRef);
+
+        return () => ctx.revert();
+    }, []);
+
     return (
-        <section className="hero-section flex items-center justify-center" aria-label="Hero Section">
+        <section ref={heroRef} className="hero-section flex items-center justify-center" aria-label="Hero Section">
 
             {/* ── Background Image ── */}
             <div className="hero-bg">
@@ -32,18 +134,22 @@ const Hero = () => {
                     </div>
 
                     <h1 className="hero-title">
-                        Discovering<br />
-                        The Finest<br />
-                        Flavors Of<br />
-                        Malabar!
+                        <span className="hero-title-line-wrap"><span className="hero-title-line">Discovering</span></span>
+                        <span className="hero-title-line-wrap"><span className="hero-title-line">The Finest</span></span>
+                        <span className="hero-title-line-wrap"><span className="hero-title-line">Flavors Of</span></span>
+                        <span className="hero-title-line-wrap"><span className="hero-title-line">Malabar!</span></span>
                     </h1>
                 </div>
 
                 {/* BOTTOM-LEFT: description + CTA buttons */}
                 <div className="hero-bottom-left">
                     <p className="hero-description">
-                        From Malabar classics to infused specials,<br />
-                        bold flavour built with precision and care.
+                        <span className="hero-description-line-wrap">
+                            <span className="hero-description-line">From Malabar classics to infused specials,</span>
+                        </span>
+                        <span className="hero-description-line-wrap">
+                            <span className="hero-description-line">bold flavour built with precision and care.</span>
+                        </span>
                     </p>
 
                     <div className="hero-cta-buttons">
