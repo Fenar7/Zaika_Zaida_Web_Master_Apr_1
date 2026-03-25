@@ -44,6 +44,15 @@
     justify-content: center;
     gap: 0.85rem;
     flex-wrap: wrap;
+
+    .title-line-accent {
+        width: clamp(72px, 8vw, 138px);
+        height: 1px;
+        background: linear-gradient(90deg, rgba(255, 255, 255, 0.06) 0%, rgba(238, 86, 49, 0.7) 48%, rgba(255, 255, 255, 0.18) 100%);
+        box-shadow: 0 0 22px rgba(238, 86, 49, 0.22);
+        flex-shrink: 0;
+        will-change: transform, opacity;
+    }
 }
 
 // Regular (non-italic) heading text — Figma: weight 400, not italic
@@ -73,6 +82,21 @@
     }
 }
 
+.title-word-mask {
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: top;
+    padding-bottom: 0.06em;
+    perspective: 1200px;
+}
+
+.about-title-word {
+    display: inline-block;
+    will-change: transform, opacity, filter;
+    backface-visibility: hidden;
+    transform-style: preserve-3d;
+}
+
 // ── Pill food images inline in the heading ──────────────────
 .pill-image {
     display: inline-flex;
@@ -80,6 +104,7 @@
     border-radius: 9999px;
     overflow: hidden;
     flex-shrink: 0;
+    will-change: transform, opacity, filter;
 
     img {
         display: block;
@@ -120,6 +145,7 @@
         font-weight: 300;
         line-height: normal;
         margin: 0;
+        will-change: transform, opacity, filter;
     }
 }
 
@@ -135,13 +161,21 @@
     .left-image,
     .right-image {
         position: relative;
-        overflow: hidden;
         border-radius: 12px;
         flex-shrink: 0;
+
+        .about-image-shell {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            border-radius: inherit;
+            will-change: transform, clip-path;
+        }
 
         img {
             object-fit: cover;
             object-position: center;
+            will-change: transform, filter;
         }
     }
 
@@ -210,6 +244,10 @@
         font-size: 34px;
     }
 
+    .title-line .title-line-accent {
+        width: 72px;
+    }
+
     .pill-image {
 
         &.pill-right img,
@@ -256,6 +294,10 @@
 
     .title-line {
         gap: 0.5rem;
+
+        .title-line-accent {
+            width: 48px;
+        }
     }
 
     .pill-image {

@@ -42,6 +42,7 @@
             text-align: center;
             margin: 0;
             user-select: none;
+            will-change: transform, opacity, color, -webkit-text-stroke-color;
         }
     }
 }
@@ -72,6 +73,11 @@
         overflow: hidden;
         position: relative;
         flex-shrink: 0;
+        will-change: transform, clip-path;
+
+        img {
+            will-change: transform, filter;
+        }
     }
 
     // Second card: staggered downward
@@ -93,6 +99,7 @@
     margin-top: 350px;
     transform: translateY(-50%);
     align-self: flex-start;
+    will-change: transform;
 
     // "The Zaika Zaida Way" heading
     .zzw-title {
@@ -103,6 +110,7 @@
         font-style: normal;
         font-weight: 400;
         line-height: normal;
+        will-change: transform, opacity;
     }
 
     // White horizontal divider line
@@ -112,6 +120,7 @@
         height: 1px;
         background: $white;
         flex-shrink: 0;
+        will-change: transform, opacity;
     }
 
     // Description paragraph
@@ -123,6 +132,7 @@
         font-style: normal;
         font-weight: 300;
         line-height: 31px;
+        will-change: transform, opacity, clip-path;
     }
 
     // Know More button
@@ -145,6 +155,7 @@
         font-size: 16px;
         font-weight: 500;
         line-height: normal;
+        will-change: transform, opacity, clip-path;
 
         img {
             width: 19px;
