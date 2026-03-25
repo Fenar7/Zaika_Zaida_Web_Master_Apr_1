@@ -5,6 +5,18 @@ import Image from 'next/image';
 import { gsap } from 'gsap';
 import './style.scss';
 
+const titleLines = [
+    ['Discovering'],
+    ['The', 'Finest'],
+    ['Flavors', 'Of'],
+    ['Malabar!'],
+];
+
+const descriptionLines = [
+    ['From', 'Malabar', 'classics', 'to', 'infused', 'specials,'],
+    ['bold', 'flavour', 'built', 'with', 'precision', 'and', 'care.'],
+];
+
 const Hero = () => {
     const heroRef = useRef<HTMLElement | null>(null);
 
@@ -20,24 +32,14 @@ const Hero = () => {
             });
 
             tl.set('.hero-bg img', {
-                scale: 1.28,
-                xPercent: -4,
-                yPercent: 2,
-                rotation: -2.2,
-                filter: 'blur(10px) brightness(0.72) saturate(1.08)',
-                clipPath: 'inset(10% 8% 12% 6% round 28px)',
+                scale: 1.16,
+                xPercent: -2,
+                yPercent: 1,
+                filter: 'brightness(0.78) saturate(1.06)',
                 transformOrigin: '52% 48%',
             })
                 .set('.hero-overlay', {
-                    opacity: 1.24,
-                })
-                .set('.hero-frame-panel', {
-                    scaleX: 1,
-                    transformOrigin: '50% 50%',
-                })
-                .set('.hero-frame-glow', {
-                    opacity: 0,
-                    scaleX: 0.85,
+                    opacity: 1.08,
                 })
                 .set('.brand-line', {
                     scaleX: 0,
@@ -47,104 +49,133 @@ const Hero = () => {
                     y: 24,
                     opacity: 0,
                 })
+                .set('.hero-top-right', {
+                    x: 36,
+                    opacity: 1,
+                })
                 .set('.hero-title-line', {
-                    yPercent: 115,
-                    rotateX: -82,
-                    skewY: 7,
+                    yPercent: 118,
+                    rotationX: -78,
+                    skewY: 6,
                     opacity: 0,
                     transformOrigin: '0% 100%',
                 })
+                .set('.hero-title-word', {
+                    yPercent: 135,
+                    rotationX: -88,
+                    rotationY: 14,
+                    opacity: 0,
+                    filter: 'blur(10px)',
+                    transformOrigin: '50% 100%',
+                })
                 .set('.hero-description-line', {
-                    yPercent: 115,
+                    yPercent: 118,
                     opacity: 0,
                     filter: 'blur(6px)',
                 })
+                .set('.hero-description-word', {
+                    yPercent: 110,
+                    opacity: 0,
+                    filter: 'blur(8px)',
+                })
                 .set('.hero-cta-buttons button', {
                     y: 32,
-                    scale: 0.9,
+                    scale: 0.92,
                     opacity: 0,
+                    clipPath: 'inset(0% 0% 100% 0% round 999px)',
                 })
                 .set('.hero-watermark', {
-                    y: 30,
+                    y: 44,
                     opacity: 0,
-                    scale: 0.82,
-                    rotate: -10,
+                    scale: 0.76,
+                    rotate: -14,
                 })
-                .set('.hero-top-right, .hero-bottom-left', {
+                .set('.hero-bottom-left', {
+                    y: 18,
+                })
+                .set('.hero-top-right, .hero-bottom-left, .hero-title', {
                     transformPerspective: 1400,
                 })
-                .to('.hero-frame-panel--left', {
-                    xPercent: -108,
-                    duration: 1.45,
-                    ease: 'power4.inOut',
-                }, 0)
-                .to('.hero-frame-panel--right', {
-                    xPercent: 108,
-                    duration: 1.45,
-                    ease: 'power4.inOut',
-                }, 0)
-                .to('.hero-frame-glow', {
-                    opacity: 0.7,
-                    scaleX: 1,
-                    duration: 0.55,
-                    ease: 'power2.out',
-                }, 0.18)
-                .to('.hero-frame-glow', {
-                    opacity: 0,
-                    xPercent: 24,
-                    duration: 0.9,
-                    ease: 'power2.out',
-                }, 0.65)
                 .to('.hero-bg img', {
                     scale: 1,
                     xPercent: 0,
                     yPercent: 0,
-                    rotation: 0,
-                    filter: 'blur(0px) brightness(1) saturate(1)',
-                    clipPath: 'inset(0% 0% 0% 0% round 0px)',
-                    duration: 2.4,
+                    filter: 'brightness(1) saturate(1)',
+                    duration: 2.2,
                     ease: 'expo.out',
                 }, 0)
                 .to('.hero-overlay', {
                     opacity: 1,
-                    duration: 2,
+                    duration: 1.8,
                     ease: 'power2.out',
                 }, 0.08)
+                .to('.hero-top-right', {
+                    x: 0,
+                    duration: 1.2,
+                    ease: 'power3.out',
+                }, 0.45)
                 .to('.brand-line', {
                     scaleX: 1,
-                    duration: 1.25,
+                    duration: 1.1,
                     ease: 'power4.out',
-                }, 0.82)
+                }, 0.55)
                 .to('.brand-text', {
                     y: 0,
                     opacity: 1,
                     duration: 0.85,
-                }, 0.96)
+                }, 0.68)
                 .to('.hero-title-line', {
                     yPercent: 0,
-                    rotateX: 0,
+                    rotationX: 0,
                     skewY: 0,
                     opacity: 1,
-                    duration: 1.25,
-                    stagger: 0.11,
+                    duration: 1.15,
+                    stagger: 0.1,
                     ease: 'expo.out',
-                }, 1.02)
+                }, 0.8)
+                .to('.hero-title-word', {
+                    yPercent: 0,
+                    rotationX: 0,
+                    rotationY: 0,
+                    opacity: 1,
+                    filter: 'blur(0px)',
+                    duration: 1.25,
+                    stagger: {
+                        each: 0.035,
+                        from: 'end',
+                    },
+                    ease: 'expo.out',
+                }, 0.88)
+                .to('.hero-bottom-left', {
+                    y: 0,
+                    duration: 1,
+                    ease: 'power3.out',
+                }, 1.35)
                 .to('.hero-description-line', {
                     yPercent: 0,
                     opacity: 1,
                     filter: 'blur(0px)',
-                    duration: 1,
+                    duration: 0.9,
                     stagger: 0.08,
                     ease: 'power3.out',
-                }, 1.5)
+                }, 1.42)
+                .to('.hero-description-word', {
+                    yPercent: 0,
+                    opacity: 1,
+                    filter: 'blur(0px)',
+                    duration: 0.75,
+                    stagger: 0.025,
+                    ease: 'power3.out',
+                }, 1.48)
                 .to('.hero-cta-buttons button', {
                     y: 0,
                     scale: 1,
                     opacity: 1,
+                    clipPath: 'inset(0% 0% 0% 0% round 999px)',
                     duration: 0.95,
                     stagger: 0.1,
                     ease: 'back.out(1.5)',
-                }, 1.62)
+                }, 1.72)
                 .to('.hero-watermark', {
                     y: 0,
                     opacity: 0.2,
@@ -152,7 +183,7 @@ const Hero = () => {
                     rotate: 0,
                     duration: 1.35,
                     ease: 'expo.out',
-                }, 1.28);
+                }, 1.3);
         }, heroRef);
 
         return () => ctx.revert();
@@ -174,12 +205,6 @@ const Hero = () => {
                 <div className="hero-overlay" />
             </div>
 
-            <div className="hero-cinematic-frame" aria-hidden="true">
-                <span className="hero-frame-panel hero-frame-panel--left" />
-                <span className="hero-frame-panel hero-frame-panel--right" />
-                <span className="hero-frame-glow" />
-            </div>
-
             {/* ── Content Grid ── */}
             <div className="hero-content container">
 
@@ -191,22 +216,36 @@ const Hero = () => {
                     </div>
 
                     <h1 className="hero-title">
-                        <span className="hero-title-line-wrap"><span className="hero-title-line">Discovering</span></span>
-                        <span className="hero-title-line-wrap"><span className="hero-title-line">The Finest</span></span>
-                        <span className="hero-title-line-wrap"><span className="hero-title-line">Flavors Of</span></span>
-                        <span className="hero-title-line-wrap"><span className="hero-title-line">Malabar!</span></span>
+                        {titleLines.map((line, lineIndex) => (
+                            <span className="hero-title-line-wrap" key={lineIndex}>
+                                <span className="hero-title-line">
+                                    {line.map((word, wordIndex) => (
+                                        <span className="hero-title-word" key={`${lineIndex}-${wordIndex}`}>
+                                            {word}
+                                            {wordIndex < line.length - 1 ? '\u00A0' : ''}
+                                        </span>
+                                    ))}
+                                </span>
+                            </span>
+                        ))}
                     </h1>
                 </div>
 
                 {/* BOTTOM-LEFT: description + CTA buttons */}
                 <div className="hero-bottom-left">
                     <p className="hero-description">
-                        <span className="hero-description-line-wrap">
-                            <span className="hero-description-line">From Malabar classics to infused specials,</span>
-                        </span>
-                        <span className="hero-description-line-wrap">
-                            <span className="hero-description-line">bold flavour built with precision and care.</span>
-                        </span>
+                        {descriptionLines.map((line, lineIndex) => (
+                            <span className="hero-description-line-wrap" key={lineIndex}>
+                                <span className="hero-description-line">
+                                    {line.map((word, wordIndex) => (
+                                        <span className="hero-description-word" key={`${lineIndex}-${wordIndex}`}>
+                                            {word}
+                                            {wordIndex < line.length - 1 ? '\u00A0' : ''}
+                                        </span>
+                                    ))}
+                                </span>
+                            </span>
+                        ))}
                     </p>
 
                     <div className="hero-cta-buttons">
