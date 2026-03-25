@@ -11,6 +11,7 @@
     min-height: 580px;
     overflow: hidden;
     background-color: #180a08; // dark fallback
+    perspective: 1400px;
 
     // ── Background image wrapper ──────────────────────────
     .hero-bg {
@@ -38,6 +39,60 @@
                 linear-gradient(to top,
                     rgba(0, 0, 0, 0.42) 0%,
                     transparent 42%);
+            will-change: opacity;
+        }
+    }
+
+    .hero-cinematic-frame {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        pointer-events: none;
+        overflow: hidden;
+
+        .hero-frame-panel {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 50%;
+            background:
+                linear-gradient(180deg, rgba(18, 8, 6, 0.98) 0%, rgba(8, 3, 2, 0.94) 100%);
+            will-change: transform;
+
+            &::after {
+                content: '';
+                position: absolute;
+                top: 0;
+                bottom: 0;
+                width: 1px;
+                background: linear-gradient(180deg, rgba(255, 255, 255, 0.25) 0%, rgba(238, 86, 49, 0.55) 45%, rgba(255, 255, 255, 0.08) 100%);
+                box-shadow: 0 0 22px rgba(238, 86, 49, 0.35);
+            }
+        }
+
+        .hero-frame-panel--left {
+            left: 0;
+
+            &::after {
+                right: 0;
+            }
+        }
+
+        .hero-frame-panel--right {
+            right: 0;
+
+            &::after {
+                left: 0;
+            }
+        }
+
+        .hero-frame-glow {
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(circle at 50% 50%, rgba(238, 86, 49, 0.24) 0%, rgba(238, 86, 49, 0.08) 22%, transparent 55%);
+            mix-blend-mode: screen;
+            will-change: transform, opacity;
         }
     }
 
@@ -110,6 +165,7 @@
             font-weight: 500;
             font-style: normal;
             line-height: 72px;
+            perspective: 1200px;
 
             .hero-title-line-wrap {
                 display: block;
@@ -120,6 +176,7 @@
             .hero-title-line {
                 display: block;
                 will-change: transform, opacity;
+                backface-visibility: hidden;
             }
         }
     }
@@ -151,6 +208,7 @@
             .hero-description-line {
                 display: block;
                 will-change: transform, opacity;
+                backface-visibility: hidden;
             }
         }
 

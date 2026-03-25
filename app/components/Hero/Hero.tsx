@@ -20,12 +20,24 @@ const Hero = () => {
             });
 
             tl.set('.hero-bg img', {
-                scale: 1.18,
-                xPercent: -2,
-                transformOrigin: '50% 50%',
+                scale: 1.28,
+                xPercent: -4,
+                yPercent: 2,
+                rotation: -2.2,
+                filter: 'blur(10px) brightness(0.72) saturate(1.08)',
+                clipPath: 'inset(10% 8% 12% 6% round 28px)',
+                transformOrigin: '52% 48%',
             })
                 .set('.hero-overlay', {
-                    opacity: 1.18,
+                    opacity: 1.24,
+                })
+                .set('.hero-frame-panel', {
+                    scaleX: 1,
+                    transformOrigin: '50% 50%',
+                })
+                .set('.hero-frame-glow', {
+                    opacity: 0,
+                    scaleX: 0.85,
                 })
                 .set('.brand-line', {
                     scaleX: 0,
@@ -37,71 +49,110 @@ const Hero = () => {
                 })
                 .set('.hero-title-line', {
                     yPercent: 115,
-                    rotate: 3,
+                    rotateX: -82,
+                    skewY: 7,
                     opacity: 0,
                     transformOrigin: '0% 100%',
                 })
                 .set('.hero-description-line', {
                     yPercent: 115,
                     opacity: 0,
+                    filter: 'blur(6px)',
                 })
                 .set('.hero-cta-buttons button', {
-                    y: 26,
+                    y: 32,
+                    scale: 0.9,
                     opacity: 0,
                 })
                 .set('.hero-watermark', {
                     y: 30,
                     opacity: 0,
+                    scale: 0.82,
+                    rotate: -10,
                 })
+                .set('.hero-top-right, .hero-bottom-left', {
+                    transformPerspective: 1400,
+                })
+                .to('.hero-frame-panel--left', {
+                    xPercent: -108,
+                    duration: 1.45,
+                    ease: 'power4.inOut',
+                }, 0)
+                .to('.hero-frame-panel--right', {
+                    xPercent: 108,
+                    duration: 1.45,
+                    ease: 'power4.inOut',
+                }, 0)
+                .to('.hero-frame-glow', {
+                    opacity: 0.7,
+                    scaleX: 1,
+                    duration: 0.55,
+                    ease: 'power2.out',
+                }, 0.18)
+                .to('.hero-frame-glow', {
+                    opacity: 0,
+                    xPercent: 24,
+                    duration: 0.9,
+                    ease: 'power2.out',
+                }, 0.65)
                 .to('.hero-bg img', {
                     scale: 1,
                     xPercent: 0,
-                    duration: 2.2,
-                    ease: 'power2.out',
+                    yPercent: 0,
+                    rotation: 0,
+                    filter: 'blur(0px) brightness(1) saturate(1)',
+                    clipPath: 'inset(0% 0% 0% 0% round 0px)',
+                    duration: 2.4,
+                    ease: 'expo.out',
                 }, 0)
                 .to('.hero-overlay', {
                     opacity: 1,
-                    duration: 1.8,
+                    duration: 2,
                     ease: 'power2.out',
-                }, 0.05)
+                }, 0.08)
                 .to('.brand-line', {
                     scaleX: 1,
-                    duration: 1.1,
+                    duration: 1.25,
                     ease: 'power4.out',
-                }, 0.35)
+                }, 0.82)
                 .to('.brand-text', {
                     y: 0,
                     opacity: 1,
-                    duration: 0.8,
-                }, 0.5)
+                    duration: 0.85,
+                }, 0.96)
                 .to('.hero-title-line', {
                     yPercent: 0,
-                    rotate: 0,
+                    rotateX: 0,
+                    skewY: 0,
                     opacity: 1,
-                    duration: 1.1,
-                    stagger: 0.12,
-                    ease: 'power4.out',
-                }, 0.6)
+                    duration: 1.25,
+                    stagger: 0.11,
+                    ease: 'expo.out',
+                }, 1.02)
                 .to('.hero-description-line', {
                     yPercent: 0,
                     opacity: 1,
-                    duration: 0.9,
+                    filter: 'blur(0px)',
+                    duration: 1,
                     stagger: 0.08,
                     ease: 'power3.out',
-                }, 1.15)
+                }, 1.5)
                 .to('.hero-cta-buttons button', {
                     y: 0,
+                    scale: 1,
                     opacity: 1,
-                    duration: 0.8,
+                    duration: 0.95,
                     stagger: 0.1,
-                    ease: 'power3.out',
-                }, 1.28)
+                    ease: 'back.out(1.5)',
+                }, 1.62)
                 .to('.hero-watermark', {
                     y: 0,
                     opacity: 0.2,
-                    duration: 1.1,
-                    ease: 'power2.out',
-                }, 1.1);
+                    scale: 1,
+                    rotate: 0,
+                    duration: 1.35,
+                    ease: 'expo.out',
+                }, 1.28);
         }, heroRef);
 
         return () => ctx.revert();
@@ -121,6 +172,12 @@ const Hero = () => {
                     style={{ objectFit: 'cover', objectPosition: 'center top' }}
                 />
                 <div className="hero-overlay" />
+            </div>
+
+            <div className="hero-cinematic-frame" aria-hidden="true">
+                <span className="hero-frame-panel hero-frame-panel--left" />
+                <span className="hero-frame-panel hero-frame-panel--right" />
+                <span className="hero-frame-glow" />
             </div>
 
             {/* ── Content Grid ── */}
