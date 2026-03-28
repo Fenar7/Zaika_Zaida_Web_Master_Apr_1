@@ -26,6 +26,7 @@
     padding-top: 4rem;
     padding-bottom: 4rem;
     gap: 3rem;
+    perspective: 1400px;
 }
 
 // Gutter overrides per breakpoint
@@ -100,6 +101,7 @@
     display: flex;
     flex-direction: column;
     gap: 1.25rem;
+    will-change: transform, opacity;
 
     .ms-card-img {
         position: relative;
@@ -108,9 +110,11 @@
         border-radius: 1.0625rem; // 17px
         overflow: hidden;
         flex-shrink: 0;
+        will-change: clip-path;
 
         img {
             object-fit: cover;
+            will-change: transform, filter;
         }
     }
 
@@ -126,6 +130,7 @@
             font-size: 25px;
             font-weight: 500;
             line-height: normal;
+            will-change: transform, opacity;
         }
 
         p {
@@ -135,6 +140,7 @@
             font-size: 18px;
             font-weight: 300;
             line-height: 31px;
+            will-change: transform, opacity;
         }
     }
 }
@@ -157,6 +163,7 @@
     cursor: pointer;
     transition: background 0.25s ease, border-color 0.25s ease, opacity 0.25s ease;
     color: $white;
+    will-change: transform, opacity;
 
     svg {
         display: block;

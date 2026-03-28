@@ -1,22 +1,13 @@
 @import "../../styles/variables";
 
-// ============================================================
-// OUR SERVICES SECTION
-// All "os-" prefixed to avoid global collisions
-//
-// Structure:
-//   .os-section        — outer wrapper, no overflow hidden (cards are full-bleed)
-//   .os-title-area     — burgundy bg header with SectionTitle
-//   .os-cards          — vertical stack of full-width service cards
-//   .os-card           — individual card: image + overlay + bottom content
-// ============================================================
-
-// ── Gutter variable (matches Tailwind container centering) ──
 .os-section {
     --os-gutter: max(0px, calc((100vw - 1536px) / 2));
+    position: relative;
+    z-index: 6;
     width: 100%;
-    display: flex;
-    flex-direction: column;
+    background: $secondary-brown;
+    isolation: isolate;
+    overflow: clip;
 }
 
 @media (max-width: 1535px) {
@@ -49,226 +40,282 @@
     }
 }
 
-// ── Title area ──────────────────────────────────────────────
-.os-title-area {
-    background-color: $secondary-brown; // #410907 deep burgundy
-    width: 100%;
-    padding-top: 3.5rem;
-    padding-bottom: 3.5rem;
-    // Symmetric gutters centre the SectionTitle content
-    padding-left: var(--os-gutter);
-    padding-right: var(--os-gutter);
-}
-
-// ── Cards stack ─────────────────────────────────────────────
-.os-cards {
+.os-pin-shell {
+    position: relative;
     display: flex;
     flex-direction: column;
-    width: 100%;
+    background: $secondary-brown;
 }
 
-// ── Individual service card ─────────────────────────────────
-.os-card {
+.os-title-layer {
+    position: relative;
+    z-index: 3;
+    padding-top: 3.5rem;
+    padding-bottom: 2.5rem;
+    padding-left: var(--os-gutter);
+    padding-right: var(--os-gutter);
+    background: $secondary-brown;
+}
+
+.os-stage-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    padding: 0 0 3rem;
+}
+
+.os-stage-card {
     position: relative;
     width: 100%;
-    height: 560px; // Figma desktop: full-width, ~540-580px tall
+    min-height: 560px;
+}
+
+.os-stage-card-shell {
+    position: relative;
+    width: 100%;
+    min-height: inherit;
     overflow: hidden;
-    background-color: #1a0a08; // fallback while image loads
+    background: #140908;
+}
 
-    // ── Image fill ──
-    .os-card-img {
-        position: absolute;
-        inset: 0;
-        z-index: 0;
+.os-stage-card-image {
+    position: absolute;
+    inset: 0;
+}
 
-        img {
-            object-fit: cover;
-            object-position: center;
-        }
+.os-stage-card-overlay {
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(to top,
+            rgba(7, 3, 3, 0.92) 0%,
+            rgba(7, 3, 3, 0.54) 36%,
+            rgba(7, 3, 3, 0.18) 62%,
+            rgba(7, 3, 3, 0.04) 100%);
+}
+
+.os-stage-card-content {
+    position: absolute;
+    inset: auto 0 0;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: 1.12fr 0.88fr;
+    align-items: end;
+    gap: 2rem;
+    padding: 2.5rem var(--os-gutter);
+}
+
+.os-stage-card-left {
+    display: flex;
+    align-items: flex-end;
+}
+
+.os-stage-card-title {
+    margin: 0;
+    color: $white;
+    font-family: "Helvetica Neue", $font-helvetica;
+    font-size: 48px;
+    font-weight: 400;
+    line-height: 1.02;
+    text-transform: capitalize;
+    max-width: 12ch;
+}
+
+.os-stage-card-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 1rem;
+}
+
+.os-stage-card-desc {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.88);
+    font-family: "SF Pro Display", "Helvetica Neue", sans-serif;
+    font-size: 18px;
+    font-weight: 300;
+    line-height: 31px;
+    max-width: 480px;
+    text-align: right;
+}
+
+.os-stage-card-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    padding: 12px 18px;
+    width: fit-content;
+    border-radius: 9999px;
+    background: transparent;
+    border: 1.5px solid rgba(255, 255, 255, 0.55);
+    cursor: pointer;
+    transition: background 0.3s ease, border-color 0.3s ease;
+    color: $white;
+    font-family: "Poppins", var(--font-poppins), sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: normal;
+
+    img {
+        width: 17px;
+        height: 17px;
+        object-fit: contain;
+        flex-shrink: 0;
     }
 
-    // ── Bottom gradient overlay ──
-    .os-card-overlay {
-        position: absolute;
-        inset: 0;
-        z-index: 1;
-        // Strong gradient from the bottom so text is always legible
-        background: linear-gradient(to top,
-                rgba(10, 5, 3, 0.80) 0%,
-                rgba(10, 5, 3, 0.40) 40%,
-                transparent 70%);
-    }
-
-    // ── Bottom content row ──
-    .os-card-content {
-        position: absolute;
-        bottom: 0;
-        left: 0;
-        right: 0;
-        z-index: 2;
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        align-items: end;
-        gap: 3rem;
-        padding: 2.5rem var(--os-gutter);
-    }
-
-    // Left — card title
-    .os-card-left {
-        display: flex;
-        align-items: flex-end;
-    }
-
-    .os-card-title {
-        margin: 0;
-        color: $white;
-        font-family: "Helvetica Neue", $font-helvetica;
-        font-size: 48px;
-        font-weight: 400;
-        line-height: 1.15;
-        text-transform: capitalize;
-    }
-
-    // Right — description + connect button
-    .os-card-right {
-        display: flex;
-        flex-direction: column;
-        align-items: flex-end;
-        gap: 1rem;
-    }
-
-    .os-card-desc {
-        margin: 0;
-        color: rgba(255, 255, 255, 0.85);
-        font-family: "SF Pro Display", "Helvetica Neue", sans-serif;
-        font-size: 18px;
-        font-weight: 300;
-        line-height: 31px;
-        max-width: 480px;
-        text-align: right;
-    }
-
-    .os-card-btn {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 14px;
-        padding: 12px 18px;
-        width: fit-content;
-        border-radius: 9999px;
-        background: transparent;
-        border: 1.5px solid rgba(255, 255, 255, 0.55);
-        cursor: pointer;
-        transition: background 0.3s ease, border-color 0.3s ease;
-
-        color: $white;
-        font-family: "Poppins", var(--font-poppins), sans-serif;
-        font-size: 15px;
-        font-weight: 500;
-        line-height: normal;
-
-        img {
-            width: 17px;
-            height: 17px;
-            object-fit: contain;
-            flex-shrink: 0;
-        }
-
-        &:hover {
-            background: rgba(255, 255, 255, 0.12);
-            border-color: $white;
-        }
+    &:hover {
+        background: rgba(255, 255, 255, 0.12);
+        border-color: $white;
     }
 }
 
-// ============================================================
-// RESPONSIVE
-// ============================================================
+.os-section.os-enhanced {
+    .os-pin-shell {
+        height: 100vh;
+        overflow: hidden;
+        background: $secondary-brown;
+    }
+
+    .os-title-layer {
+        position: absolute;
+        inset: 0 0 auto;
+        pointer-events: none;
+    }
+
+    .os-title-layer .st-btn {
+        pointer-events: auto;
+    }
+
+    .os-title-layer .st-eyebrow,
+    .os-title-layer .st-heading,
+    .os-title-layer .st-btn,
+    .os-title-layer .st-subtext,
+    .os-stage-card,
+    .os-stage-card-shell,
+    .os-stage-card-title,
+    .os-stage-card-desc,
+    .os-stage-card-btn,
+    .os-stage-card-overlay {
+        will-change: transform, opacity, clip-path;
+    }
+
+    .os-stage-stack {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        display: block;
+        padding: 0;
+        background: $secondary-brown;
+        overflow: hidden;
+    }
+
+    .os-stage-card {
+        position: absolute;
+        inset: 0;
+        min-height: 0;
+        visibility: hidden;
+        opacity: 0;
+    }
+
+    .os-stage-card-shell {
+        width: 100%;
+        height: 100%;
+        min-height: 0;
+        border-radius: 0;
+    }
+}
 
 @media (max-width: 1280px) {
-    .os-card {
-        height: 500px;
+    .os-stage-card-title {
+        font-size: 40px;
+    }
 
-        .os-card-title {
-            font-size: 40px;
-        }
-
-        .os-card-desc {
-            font-size: 16px;
-            max-width: 400px;
-        }
+    .os-stage-card-desc {
+        font-size: 16px;
+        max-width: 400px;
     }
 }
 
 @media (max-width: 1024px) {
-    .os-title-area {
+    .os-title-layer {
         padding-top: 3rem;
-        padding-bottom: 3rem;
+        padding-bottom: 2rem;
     }
 
-    .os-card {
-        height: 440px;
+    .os-stage-card {
+        min-height: 480px;
+    }
 
-        .os-card-content {
-            grid-template-columns: 1fr;
-            gap: 1rem;
-            padding: 2rem var(--os-gutter);
-        }
+    .os-stage-card-content {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+        padding: 2rem var(--os-gutter);
+    }
 
-        .os-card-title {
-            font-size: 34px;
-        }
+    .os-stage-card-title {
+        font-size: 34px;
+    }
 
-        .os-card-right {
-            align-items: flex-start;
-        }
+    .os-stage-card-right {
+        align-items: flex-start;
+    }
 
-        .os-card-desc {
-            text-align: left;
-            max-width: 100%;
-            font-size: 15px;
-            line-height: 26px;
-        }
+    .os-stage-card-desc {
+        text-align: left;
+        max-width: 100%;
+        font-size: 15px;
+        line-height: 26px;
     }
 }
 
 @media (max-width: 768px) {
-    .os-title-area {
+    .os-title-layer {
         padding-top: 2.5rem;
-        padding-bottom: 2.5rem;
+        padding-bottom: 1.75rem;
     }
 
-    .os-card {
-        height: 380px;
+    .os-stage-card {
+        min-height: 400px;
+    }
 
-        .os-card-title {
-            font-size: 28px;
-        }
+    .os-stage-card-title {
+        font-size: 28px;
+    }
 
-        .os-card-desc {
-            font-size: 13px;
-            line-height: 22px;
-        }
+    .os-stage-card-desc {
+        font-size: 13px;
+        line-height: 22px;
+    }
 
-        .os-card-btn {
-            font-size: 13px;
-            padding: 10px 14px;
-        }
+    .os-stage-card-btn {
+        font-size: 13px;
+        padding: 10px 14px;
+    }
+
+    .os-section.os-enhanced .os-pin-shell {
+        height: 100svh;
     }
 }
 
 @media (max-width: 480px) {
-    .os-card {
-        height: 320px;
+    .os-stage-card {
+        min-height: 320px;
+    }
 
-        .os-card-title {
-            font-size: 22px;
-        }
+    .os-stage-card-title {
+        font-size: 22px;
+    }
 
-        .os-card-desc {
-            display: none;
-        }
+    .os-stage-card-desc {
+        display: none;
+    }
 
-        // hide desc on very small cards
+    .os-section.os-enhanced .os-pin-shell {
+        height: 100svh;
+    }
+
+    .os-section.os-enhanced .os-stage-card-content {
+        padding: 1rem;
     }
 }

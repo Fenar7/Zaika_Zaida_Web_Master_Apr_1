@@ -134,9 +134,9 @@ const TheZaikaZaidaWay = () => {
                         defaults: { ease: 'none' },
                         scrollTrigger: {
                             trigger: '.main-container',
-                            start: desktop ? 'top 92%' : 'top 92%',
-                            end: desktop ? 'top 42%' : 'top 58%',
-                            scrub: desktop ? 0.55 : 0.5,
+                            start: desktop ? 'top 96%' : 'top 96%',
+                            end: desktop ? 'top 68%' : 'top 74%',
+                            scrub: desktop ? 0.28 : 0.24,
                             invalidateOnRefresh: true,
                         },
                     })
