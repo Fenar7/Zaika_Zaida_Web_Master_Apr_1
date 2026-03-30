@@ -1,158 +1,207 @@
 @import "../../styles/variables";
 
-// ============================================================
-// BLOG SECTION — all "bs-" prefixed
-//
-// Layout:
-//   .bs-outer      → full-width section, secondary-brown bg
-//   .bs-header     → wraps SectionTitle (inherits its padding)
-//   .bs-grid       → 3-column card grid
-//   .bs-card       → each blog card (image + date badge + body)
-// ============================================================
-
 .bs-outer {
-    background-color: $secondary-brown;
     width: 100%;
-    padding-bottom: 5rem;
+    background: $secondary-brown;
+    padding-bottom: clamp(3.5rem, 7vw, 6rem);
+    overflow: clip;
 }
 
-// ── Header — reuse SectionTitle; override padding to match site gutter ──
 .bs-header {
     padding-inline: max(3rem, 10vw);
-    padding-top: 4rem;
-    padding-bottom: 3rem;
+    padding-top: clamp(3rem, 6vw, 5rem);
+    padding-bottom: clamp(2.2rem, 4vw, 3.4rem);
 }
 
-// ── Three-column blog card grid ──────────────────────────────
 .bs-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1.5rem;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1.2rem, 2vw, 1.7rem);
     padding-inline: max(3rem, 10vw);
+    align-items: start;
 }
 
-// ── Individual blog card ─────────────────────────────────────
 .bs-card {
     display: flex;
     flex-direction: column;
-    gap: 1.25rem;
+    gap: 1.1rem;
+    perspective: 1600px;
+    transform-style: preserve-3d;
     cursor: pointer;
-
-    &:hover .bs-card-img-wrap img {
-        transform: scale(1.04);
-    }
 }
 
-// Image wrapper — 16:9-ish aspect ratio, ~370px at desktop
+.bs-card-shell {
+    position: relative;
+    border-radius: 1.25rem;
+    overflow: hidden;
+    background: rgba($white, 0.05);
+    box-shadow:
+        0 26px 70px rgba($black, 0.24),
+        inset 0 1px 0 rgba($white, 0.08);
+}
+
 .bs-card-img-wrap {
     position: relative;
     width: 100%;
-    // 552×370 ≈ 67% height ratio
     aspect-ratio: 552 / 370;
-    border-radius: 1.0625rem; // 17px — matches site card radius
     overflow: hidden;
-    background-color: rgba(255, 255, 255, 0.05);
+    background: $dark-grey;
 
-    // Image zoom on card hover
     img {
-        transition: transform 0.45s ease;
+        transition: transform 0.55s ease, filter 0.55s ease;
+        will-change: transform, filter;
+    }
+
+    &::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+            linear-gradient(180deg, rgba($white, 0.04) 0%, rgba($white, 0) 24%),
+            linear-gradient(180deg, rgba($black, 0.06) 0%, rgba($black, 0.5) 100%);
+        z-index: 1;
+        pointer-events: none;
     }
 }
 
-// Date badge — white pill, bottom-left of the image
+.bs-card-shine {
+    position: absolute;
+    inset: -12%;
+    z-index: 2;
+    pointer-events: none;
+    background: linear-gradient(120deg,
+            rgba($white, 0) 20%,
+            rgba($white, 0.18) 48%,
+            rgba($white, 0) 76%);
+    mix-blend-mode: screen;
+}
+
 .bs-date-badge {
     position: absolute;
-    bottom: 0.875rem;
-    left: 0.875rem;
-    z-index: 2;
-    display: flex;
+    left: 1rem;
+    bottom: 1rem;
+    z-index: 3;
+    display: inline-flex;
     align-items: center;
     gap: 0.45rem;
-    padding: 0.35rem 0.7rem;
+    padding: 0.45rem 0.78rem;
     border-radius: 9999px;
-    background: rgba(255, 255, 255, 0.92);
-    backdrop-filter: blur(4px);
+    background: rgba($white, 0.92);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 12px 30px rgba($black, 0.18);
 }
 
-// Date text — Figma: Poppins 17px 400 #EE5631
 .bs-date-text {
-    color: #EE5631;
+    color: $acc-orange;
     font-family: "Poppins", var(--font-poppins), sans-serif;
-    font-size: 0.875rem; // ~14px (scales down from 17px  desktop spec via rem)
-    font-weight: 400;
-    line-height: normal;
+    font-size: clamp(0.84rem, 0.95vw, 1rem);
+    font-weight: 500;
+    line-height: 1;
     white-space: nowrap;
-
-    @media (min-width: 1280px) {
-        font-size: 1.0625rem; // 17px at large desktop
-    }
 }
 
-// ── Card body (below image) ──────────────────────────────────
 .bs-card-body {
     display: flex;
     flex-direction: column;
-    gap: 0.5rem;
-    padding: 0; // no inner padding — outer grid gutter handles spacing
+    gap: 0.65rem;
 }
 
-// Blog card title — Figma: Helvetica Neue 29px 500
+.bs-card-meta-line {
+    width: clamp(4rem, 22%, 5.4rem);
+    height: 1px;
+    background: linear-gradient(90deg, rgba($acc-orange, 1) 0%, rgba($acc-orange, 0.1) 100%);
+}
+
 .bs-card-title {
     margin: 0;
     color: $white;
     font-family: "Helvetica Neue", $font-helvetica;
-    font-size: clamp(1.125rem, 1.75vw, 1.8125rem); // 29px at large desktop
-    font-weight: 500;
-    line-height: normal;
+    font-size: clamp(1.2rem, 1.85vw, 1.9rem);
+    font-weight: 700;
+    line-height: 0.98;
 }
 
-// Blog card subtext — Figma: SF Pro Display 22px 300
 .bs-card-subtext {
     margin: 0;
-    color: #F5F5F5;
+    max-width: 28rem;
+    color: rgba($white, 0.82);
     font-family: "SF Pro Display", "Helvetica Neue", sans-serif;
-    font-size: clamp(0.875rem, 1.3vw, 1.375rem); // 22px at large desktop
+    font-size: clamp(0.92rem, 1.08vw, 1.1rem);
     font-weight: 300;
-    line-height: normal;
+    line-height: 1.5;
 }
 
-// ============================================================
-// RESPONSIVE
-// ============================================================
+.bs-enhanced {
+    .bs-card,
+    .bs-card-shell,
+    .bs-card-img-wrap img,
+    .bs-card-shine,
+    .bs-date-badge,
+    .bs-card-body,
+    .bs-card-meta-line,
+    .bs-header .st-eyebrow,
+    .bs-header .st-heading,
+    .bs-header .st-btn,
+    .bs-header .st-subtext {
+        will-change: transform, opacity, clip-path, filter;
+    }
+}
 
-@media (max-width: 1280px) {
-    .bs-grid {
-        gap: 1.25rem;
+@media (hover: hover) and (pointer: fine) {
+    .bs-card:hover .bs-card-img-wrap img {
+        transform: scale(1.05);
+    }
+
+    .bs-card:hover .bs-card-shine {
+        opacity: 0.22;
     }
 }
 
 @media (max-width: 1024px) {
     .bs-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 1.25rem;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.35rem;
     }
 
     .bs-header {
-        padding-bottom: 2.5rem;
-    }
-
-    .bs-outer {
-        padding-bottom: 4rem;
+        padding-bottom: 2.4rem;
     }
 }
 
 @media (max-width: 640px) {
+    .bs-header {
+        padding-inline: max(1.25rem, 5vw);
+        padding-top: 2.6rem;
+        padding-bottom: 1.9rem;
+    }
+
     .bs-grid {
         grid-template-columns: 1fr;
-        gap: 2rem;
+        gap: 1.7rem;
+        padding-inline: max(1.25rem, 5vw);
     }
 
-    .bs-outer {
-        padding-bottom: 3rem;
+    .bs-card {
+        gap: 0.95rem;
+        perspective: none;
     }
 
-    .bs-header {
-        padding-top: 2.5rem;
-        padding-bottom: 2rem;
+    .bs-card-shell {
+        border-radius: 1rem;
+    }
+
+    .bs-date-badge {
+        left: 0.8rem;
+        bottom: 0.8rem;
+        padding: 0.38rem 0.7rem;
+    }
+
+    .bs-card-title {
+        font-size: 1.35rem;
+    }
+
+    .bs-card-subtext {
+        font-size: 0.96rem;
+        line-height: 1.45;
     }
 }

@@ -17,11 +17,16 @@ const descriptionLines = [
     ['bold', 'flavour', 'built', 'with', 'precision', 'and', 'care.'],
 ];
 
-const Hero = () => {
+type HeroProps = {
+    enableIntro?: boolean
+}
+
+const Hero = ({ enableIntro = true }: HeroProps) => {
     const heroRef = useRef<HTMLElement | null>(null);
 
     useEffect(() => {
         if (!heroRef.current) return;
+        if (!enableIntro) return;
 
         const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         if (reduceMotion) return;
@@ -31,15 +36,8 @@ const Hero = () => {
                 defaults: { ease: 'power3.out' },
             });
 
-            tl.set('.hero-bg img', {
-                scale: 1.16,
-                xPercent: -2,
-                yPercent: 1,
-                filter: 'brightness(0.78) saturate(1.06)',
-                transformOrigin: '52% 48%',
-            })
-                .set('.hero-overlay', {
-                    opacity: 1.08,
+            tl.set('.hero-overlay', {
+                    opacity: 0.92,
                 })
                 .set('.brand-line', {
                     scaleX: 0,
@@ -61,34 +59,28 @@ const Hero = () => {
                     transformOrigin: '0% 100%',
                 })
                 .set('.hero-title-word', {
-                    yPercent: 135,
-                    rotationX: -88,
-                    rotationY: 14,
-                    opacity: 0,
-                    filter: 'blur(10px)',
-                    transformOrigin: '50% 100%',
-                })
-                .set('.hero-description-line', {
                     yPercent: 118,
                     opacity: 0,
-                    filter: 'blur(6px)',
+                })
+                .set('.hero-description-line', {
+                    yPercent: 102,
+                    opacity: 0,
                 })
                 .set('.hero-description-word', {
-                    yPercent: 110,
+                    yPercent: 100,
                     opacity: 0,
-                    filter: 'blur(8px)',
                 })
                 .set('.hero-cta-buttons button', {
-                    y: 32,
-                    scale: 0.92,
+                    y: 24,
+                    scale: 0.94,
                     opacity: 0,
-                    clipPath: 'inset(0% 0% 100% 0% round 999px)',
                 })
                 .set('.hero-watermark', {
-                    y: 44,
+                    x: 28,
+                    y: 68,
                     opacity: 0,
-                    scale: 0.76,
-                    rotate: -14,
+                    scale: 0.68,
+                    rotate: -8,
                 })
                 .set('.hero-bottom-left', {
                     y: 18,
@@ -96,19 +88,11 @@ const Hero = () => {
                 .set('.hero-top-right, .hero-bottom-left, .hero-title', {
                     transformPerspective: 1400,
                 })
-                .to('.hero-bg img', {
-                    scale: 1,
-                    xPercent: 0,
-                    yPercent: 0,
-                    filter: 'brightness(1) saturate(1)',
-                    duration: 2.2,
-                    ease: 'expo.out',
-                }, 0)
                 .to('.hero-overlay', {
-                    opacity: 1,
-                    duration: 1.8,
+                    opacity: 0.72,
+                    duration: 1.35,
                     ease: 'power2.out',
-                }, 0.08)
+                }, 0)
                 .to('.hero-top-right', {
                     x: 0,
                     duration: 1.2,
@@ -129,68 +113,70 @@ const Hero = () => {
                     rotationX: 0,
                     skewY: 0,
                     opacity: 1,
-                    duration: 1.15,
-                    stagger: 0.1,
+                    duration: 0.92,
+                    stagger: 0.08,
                     ease: 'expo.out',
                 }, 0.8)
                 .to('.hero-title-word', {
                     yPercent: 0,
-                    rotationX: 0,
-                    rotationY: 0,
                     opacity: 1,
-                    filter: 'blur(0px)',
-                    duration: 1.25,
+                    duration: 0.82,
                     stagger: {
-                        each: 0.035,
-                        from: 'end',
+                        each: 0.02,
+                        from: 'start',
                     },
-                    ease: 'expo.out',
-                }, 0.88)
+                    ease: 'power3.out',
+                }, 0.9)
                 .to('.hero-bottom-left', {
                     y: 0,
-                    duration: 1,
+                    duration: 0.8,
                     ease: 'power3.out',
-                }, 1.35)
+                }, 1.08)
                 .to('.hero-description-line', {
                     yPercent: 0,
                     opacity: 1,
-                    filter: 'blur(0px)',
-                    duration: 0.9,
-                    stagger: 0.08,
+                    duration: 0.7,
+                    stagger: 0.06,
                     ease: 'power3.out',
-                }, 1.42)
+                }, 1.16)
                 .to('.hero-description-word', {
                     yPercent: 0,
                     opacity: 1,
-                    filter: 'blur(0px)',
-                    duration: 0.75,
-                    stagger: 0.025,
+                    duration: 0.56,
+                    stagger: 0.018,
                     ease: 'power3.out',
-                }, 1.48)
+                }, 1.2)
                 .to('.hero-cta-buttons button', {
                     y: 0,
                     scale: 1,
                     opacity: 1,
-                    clipPath: 'inset(0% 0% 0% 0% round 999px)',
-                    duration: 0.95,
-                    stagger: 0.1,
+                    duration: 0.66,
+                    stagger: 0.08,
                     ease: 'back.out(1.5)',
-                }, 1.72)
+                }, 1.34)
                 .to('.hero-watermark', {
+                    x: 0,
                     y: 0,
-                    opacity: 0.2,
+                    opacity: 0.34,
                     scale: 1,
                     rotate: 0,
-                    duration: 1.35,
+                    duration: 1.08,
                     ease: 'expo.out',
-                }, 1.3);
+                }, 0.98)
+                .to('.hero-watermark img', {
+                    yPercent: -4,
+                    duration: 2.8,
+                    ease: 'sine.inOut',
+                    repeat: -1,
+                    yoyo: true,
+                }, 2.5);
         }, heroRef);
 
         return () => ctx.revert();
-    }, []);
+    }, [enableIntro]);
 
     return (
-        <section ref={heroRef} className="hero-section flex items-center justify-center" aria-label="Hero Section">
+        <section id="hero" ref={heroRef} className="hero-section flex items-center justify-center" aria-label="Hero Section">
 
             {/* ── Background Image ── */}
             <div className="hero-bg">
@@ -203,6 +189,7 @@ const Hero = () => {
                     style={{ objectFit: 'cover', objectPosition: 'center top' }}
                 />
                 <div className="hero-overlay" />
+                <div className="hero-shirt-target" aria-hidden="true" />
             </div>
 
             {/* ── Content Grid ── */}

@@ -33,38 +33,41 @@ const ChefSection = () => {
                     const { desktop, tablet } = context.conditions as {
                         desktop?: boolean
                         tablet?: boolean
-                        mobile?: boolean
                     }
 
-                    const startScale = desktop ? 0.62 : tablet ? 0.76 : 0.9
-                    const startY = desktop ? 82 : tablet ? 56 : 24
-                    const pinDistance = desktop
-                        ? `+=${window.innerHeight * 2.3}`
-                        : tablet
-                            ? `+=${window.innerHeight * 1.95}`
-                            : `+=${window.innerHeight * 1.55}`
+                    const startScale = desktop ? 0.36 : tablet ? 0.5 : 0.72
+                    const startY = 0
+                    const stageTint = desktop ? 0.28 : tablet ? 0.22 : 0.16
                     const titleY = desktop ? 42 : tablet ? 28 : 16
-                    const bodyY = desktop ? 34 : tablet ? 22 : 12
-                    const startInset = desktop
-                        ? 'inset(12% 11% 12% 11% round 28px)'
+                    const bodyY = desktop ? 32 : tablet ? 22 : 14
+                    const pinDistance = desktop
+                        ? `+=${window.innerHeight * 2.15}`
                         : tablet
-                            ? 'inset(9% 8% 9% 8% round 22px)'
-                            : 'inset(4% 4% 4% 4% round 16px)'
+                            ? `+=${window.innerHeight * 1.7}`
+                            : `+=${window.innerHeight * 1.3}`
+                    const startInset = desktop
+                        ? 'inset(16% 17% 16% 17% round 34px)'
+                        : tablet
+                            ? 'inset(12% 13% 12% 13% round 28px)'
+                            : 'inset(5% 5% 5% 5% round 16px)'
+                    const endStart = 'top top'
 
-                    gsap.set('.cs-stage-bg', {
+                    gsap.set('.cs-stage-fill', {
                         opacity: 0,
                     })
                     gsap.set('.cs-card-shell', {
                         scale: startScale,
                         y: startY,
                         clipPath: startInset,
-                        borderRadius: desktop ? '1.6rem' : tablet ? '1.25rem' : '1rem',
+                        borderRadius: desktop ? '2rem' : tablet ? '1.4rem' : '1rem',
                         transformOrigin: '50% 50%',
-                        opacity: 1,
                     })
                     gsap.set('.cs-image-wrap img', {
-                        scale: desktop ? 1.14 : 1.1,
-                        filter: 'brightness(0.86) saturate(1.01)',
+                        scale: desktop ? 1.18 : tablet ? 1.12 : 1.08,
+                        filter: `brightness(${1 - stageTint}) saturate(0.98)`,
+                    })
+                    gsap.set('.cs-card-shell, .cs-stage-base', {
+                        backgroundColor: '#050505',
                     })
                     gsap.set('.cs-title', {
                         y: titleY,
@@ -75,80 +78,77 @@ const ChefSection = () => {
                         opacity: 0,
                     })
 
-                    gsap.timeline({
-                        defaults: { ease: 'power2.out' },
-                        scrollTrigger: {
-                            trigger: section,
-                            start: desktop ? 'top 86%' : 'top 90%',
-                            once: true,
-                        },
-                    }).to('.cs-stage-bg', {
-                        opacity: 1,
-                        duration: 0.4,
-                    }, 0)
-
                     const masterTl = gsap.timeline({
                         defaults: { ease: 'none' },
                         scrollTrigger: {
                             trigger: section,
-                            start: 'top top',
+                            start: endStart,
                             end: pinDistance,
                             pin: '.cs-pin-shell',
-                            scrub: desktop ? 0.24 : tablet ? 0.2 : 0.16,
+                            scrub: desktop ? 0.28 : tablet ? 0.22 : 0.18,
                             anticipatePin: 1,
                             invalidateOnRefresh: true,
                         },
                     })
 
                     masterTl
-                        .addLabel('expand', 0)
+                        .addLabel('compact-preview', 0)
+                        .to({}, {
+                            duration: desktop ? 0.1 : tablet ? 0.08 : 0.06,
+                        }, 'compact-preview')
+                        .addLabel('stage-enter', 0.1)
+                        .to('.cs-stage-fill', {
+                            opacity: 1,
+                            duration: desktop ? 0.2 : 0.18,
+                        }, 'stage-enter')
+                        .to('.cs-stage-base, .cs-card-shell', {
+                            backgroundColor: '#410907',
+                            duration: desktop ? 0.24 : 0.2,
+                        }, 'stage-enter')
+                        .addLabel('card-settle', 0.14)
                         .to('.cs-card-shell', {
                             scale: 1,
                             y: 0,
                             clipPath: 'inset(0% 0% 0% 0% round 0px)',
                             borderRadius: 0,
-                            duration: 0.24,
-                        }, 'expand')
+                            duration: desktop ? 0.4 : tablet ? 0.34 : 0.28,
+                        }, 'card-settle')
                         .to('.cs-image-wrap img', {
                             scale: 1,
                             filter: 'brightness(1) saturate(1)',
-                            duration: 0.24,
-                        }, 'expand+=0.01')
-                        .addLabel('reveal', 0.18)
+                            duration: desktop ? 0.4 : tablet ? 0.34 : 0.28,
+                        }, 'card-settle')
+                        .addLabel('content-reveal', 0.5)
                         .to('.cs-title', {
                             y: 0,
                             opacity: 1,
                             duration: 0.08,
-                        }, 'reveal')
+                        }, 'content-reveal')
                         .to('.cs-subtext', {
                             y: 0,
                             opacity: 1,
                             duration: 0.08,
-                        }, 'reveal+=0.04')
+                        }, 'content-reveal+=0.05')
                         .to('.cs-btn', {
                             y: 0,
                             opacity: 1,
                             duration: 0.08,
-                        }, 'reveal+=0.08')
+                        }, 'content-reveal+=0.1')
                         .to('.cs-chef-info', {
                             y: 0,
                             opacity: 1,
                             duration: 0.08,
-                        }, 'reveal+=0.11')
-                        .addLabel('hold', 0.34)
-                        .to({}, { duration: desktop ? 0.36 : tablet ? 0.32 : 0.28 }, 'hold')
-                        .addLabel('release', desktop ? 0.82 : tablet ? 0.8 : 0.78)
-                        .to('.cs-title, .cs-subtext, .cs-btn, .cs-chef-info', {
-                            opacity: 0,
-                            y: desktop ? -16 : tablet ? -12 : -8,
-                            duration: 0.08,
-                        }, 'release')
-                        .to('.cs-card-shell', {
-                            scale: desktop ? 0.985 : 0.99,
-                            y: desktop ? -34 : tablet ? -22 : -12,
-                            opacity: 0,
-                            duration: 0.12,
-                        }, 'release')
+                        }, 'content-reveal+=0.14')
+                        .to('.cs-title', {
+                            WebkitTextStrokeColor: '#ffffff',
+                            backgroundSize: '100% 100%',
+                            duration: 0.22,
+                            ease: 'power2.out',
+                        }, 'content-reveal+=0.2')
+                        .addLabel('hold', 0.66)
+                        .to({}, {
+                            duration: desktop ? 0.34 : tablet ? 0.3 : 0.24,
+                        }, 'hold')
                 }
             )
         }, sectionRef)
@@ -162,7 +162,8 @@ const ChefSection = () => {
     return (
         <section ref={sectionRef} className="cs-outer" aria-label="Chef Section">
             <div className="cs-pin-shell">
-                <div className="cs-stage-bg" aria-hidden="true" />
+                <div className="cs-stage-base" aria-hidden="true" />
+                <div className="cs-stage-fill" aria-hidden="true" />
 
                 <div className="cs-card-shell">
                     <div className="cs-inner">

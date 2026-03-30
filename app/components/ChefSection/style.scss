@@ -3,40 +3,56 @@
 .cs-outer {
     position: relative;
     width: 100%;
-    background: $secondary-brown;
+    background: #050505;
     isolation: isolate;
     overflow: clip;
 }
 
 .cs-pin-shell {
     position: relative;
-    display: flex;
-    flex-direction: column;
-    background: $secondary-brown;
+    min-height: 100vh;
+    height: 100vh;
+    display: grid;
+    place-items: center;
+    background: #050505;
+    overflow: hidden;
 }
 
-.cs-stage-bg {
+.cs-stage-base {
     position: absolute;
     inset: 0;
-    background: #000;
+    background: #050505;
+    z-index: 0;
+}
+
+.cs-stage-fill {
+    position: absolute;
+    inset: 0;
+    background: $secondary-brown;
     opacity: 0;
+    z-index: 1;
 }
 
 .cs-card-shell {
     position: relative;
     z-index: 2;
+    margin: 0 auto;
+    width: min(100%, 96rem);
+    max-width: calc(100% - clamp(1rem, 4vw, 3rem));
     background: $secondary-brown;
+    border-radius: 1.5rem;
+    overflow: hidden;
+    box-shadow: 0 28px 90px rgba(0, 0, 0, 0.38);
 }
 
 .cs-inner {
     display: grid;
     grid-template-columns: minmax(18rem, 28rem) minmax(0, 1fr);
-    align-items: stretch;
+    align-items: center;
     gap: clamp(2rem, 4vw, 4.25rem);
     padding-inline: max(2rem, 8vw);
-    padding-top: clamp(2rem, 5vw, 5rem);
-    padding-bottom: clamp(2rem, 5vw, 4rem);
-    min-height: min(82vh, 56rem);
+    padding-block: clamp(2rem, 5vw, 4rem);
+    min-height: min(86vh, 58rem);
     box-sizing: border-box;
 }
 
@@ -52,7 +68,7 @@
 .cs-content {
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
+    justify-content: center;
     gap: 2rem;
 }
 
@@ -69,7 +85,14 @@
     font-weight: 700;
     line-height: 0.98;
     color: transparent;
-    -webkit-text-stroke: 1px #fff;
+    -webkit-text-stroke: 1px rgba(238, 86, 49, 0.96);
+    -webkit-text-fill-color: transparent;
+    background-image: linear-gradient(90deg, #ffffff 0%, #ffffff 100%);
+    background-repeat: no-repeat;
+    background-position: 0 0;
+    background-size: 0% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
     text-wrap: balance;
 }
 
@@ -141,11 +164,11 @@
 .cs-outer.cs-enhanced {
     .cs-pin-shell {
         height: 100vh;
-        overflow: hidden;
-        background: #000;
+        background: #050505;
     }
 
-    .cs-stage-bg,
+    .cs-stage-base,
+    .cs-stage-fill,
     .cs-card-shell,
     .cs-image-wrap img,
     .cs-title,
@@ -156,25 +179,15 @@
     }
 
     .cs-card-shell {
-        position: absolute;
-        inset: 0;
-        overflow: hidden;
-        border-radius: 0;
+        width: min(100%, 96rem);
+        max-width: calc(100% - clamp(1rem, 4vw, 3rem));
+        box-shadow: 0 40px 110px rgba(0, 0, 0, 0.34);
     }
 
     .cs-inner {
-        min-height: 100vh;
+        min-height: min(86vh, 58rem);
         padding-inline: clamp(1.5rem, 5vw, 6rem);
         padding-block: clamp(1.5rem, 4vw, 4rem);
-    }
-
-    .cs-image-wrap {
-        border-radius: 1.125rem;
-    }
-
-    .cs-content {
-        position: relative;
-        z-index: 2;
     }
 }
 
@@ -188,8 +201,6 @@
     .cs-inner {
         grid-template-columns: 1fr;
         gap: 2rem;
-        padding-top: 2rem;
-        padding-bottom: 2rem;
         min-height: auto;
     }
 
@@ -204,9 +215,18 @@
     .cs-subtext {
         font-size: 16px;
     }
+
+    .cs-outer.cs-enhanced .cs-inner {
+        min-height: min(80vh, 52rem);
+    }
 }
 
 @media (max-width: 768px) {
+    .cs-card-shell {
+        max-width: calc(100% - 1rem);
+        border-radius: 1rem;
+    }
+
     .cs-inner {
         gap: 1.5rem;
         padding-top: 1.5rem;
@@ -241,9 +261,10 @@
 
     .cs-outer.cs-enhanced .cs-pin-shell {
         height: 100svh;
+        min-height: 100svh;
     }
 
     .cs-outer.cs-enhanced .cs-inner {
-        min-height: 100svh;
+        min-height: min(76svh, 48rem);
     }
 }

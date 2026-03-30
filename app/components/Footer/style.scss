@@ -1,0 +1,163 @@
+@import "../../styles/variables";
+
+.footer-outer {
+    width: 100%;
+    background:
+        radial-gradient(circle at top center, rgba($acc-orange, 0.12) 0%, rgba($acc-orange, 0) 42%),
+        $secondary-brown;
+    padding: clamp(2.5rem, 6vw, 4rem) max(1.25rem, 5vw) clamp(2rem, 4vw, 3rem);
+}
+
+.footer-shell {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.footer-top-row {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 2rem;
+}
+
+.footer-brand-block {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    max-width: 28rem;
+}
+
+.footer-logo-link {
+    display: inline-flex;
+    align-items: center;
+    width: fit-content;
+
+    img {
+        width: auto;
+        height: auto;
+        object-fit: contain;
+    }
+}
+
+.footer-brand-copy {
+    margin: 0;
+    color: rgba($white, 0.76);
+    font-family: "SF Pro Display", "Helvetica Neue", sans-serif;
+    font-size: clamp(0.94rem, 1vw, 1.05rem);
+    font-weight: 300;
+    line-height: 1.65;
+}
+
+.footer-nav {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 1.1rem 1.6rem;
+}
+
+.footer-nav-link {
+    position: relative;
+    color: $white;
+    text-decoration: none;
+    font-family: "Poppins", var(--font-poppins), sans-serif;
+    font-size: 0.97rem;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    transition: color 0.25s ease;
+
+    &::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: -0.45rem;
+        width: 100%;
+        height: 1px;
+        background: rgba($acc-orange, 0.92);
+        transform: scaleX(0);
+        transform-origin: 0% 50%;
+        transition: transform 0.28s ease;
+    }
+
+    &:hover {
+        color: rgba($white, 0.84);
+    }
+
+    &:hover::after {
+        transform: scaleX(1);
+    }
+}
+
+.footer-divider {
+    display: block;
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg, rgba($white, 0.08) 0%, rgba($acc-orange, 0.55) 50%, rgba($white, 0.08) 100%);
+}
+
+.footer-bottom-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.footer-meta {
+    margin: 0;
+    color: rgba($white, 0.58);
+    font-family: "Poppins", var(--font-poppins), sans-serif;
+    font-size: 0.84rem;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+
+    &--accent {
+        color: rgba($white, 0.72);
+    }
+}
+
+@media (max-width: 900px) {
+    .footer-top-row {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .footer-nav {
+        justify-content: flex-start;
+    }
+
+    .footer-bottom-row {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+@media (max-width: 640px) {
+    .footer-outer {
+        padding-inline: max(1.25rem, 5vw);
+        padding-top: 2.2rem;
+        padding-bottom: 2rem;
+    }
+
+    .footer-shell {
+        gap: 1.25rem;
+    }
+
+    .footer-brand-copy {
+        font-size: 0.94rem;
+        line-height: 1.55;
+    }
+
+    .footer-nav {
+        gap: 0.95rem 1.25rem;
+    }
+
+    .footer-nav-link {
+        font-size: 0.88rem;
+    }
+
+    .footer-meta {
+        font-size: 0.79rem;
+    }
+}

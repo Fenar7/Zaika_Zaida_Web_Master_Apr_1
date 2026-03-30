@@ -1,64 +1,63 @@
 @import "../../styles/variables";
 
-// ============================================================
-// SPECIAL DISHES — all "sd-" prefixed
-//
-// Layout:
-//   .sd-outer  → full-width, secondary-brown background
-//   .sd-inner  → two-column grid: left (title) | right (food cards)
-//   .sd-card   → individual food card with image + gradient + text
-// ============================================================
-
 .sd-outer {
-    background-color: $secondary-brown;
     width: 100%;
+    background: $secondary-brown;
+    overflow: clip;
 }
 
-// ── Inner two-column grid ───────────────────────────────────
 .sd-inner {
     display: grid;
-    grid-template-columns: 2fr 3fr; // left ~40% | right ~60%
-    align-items: start; // left column anchors to top
-    gap: 5rem;
-    padding-inline: max(3rem, 10vw);
-    padding-top: 5rem;
-    padding-bottom: 5rem;
+    grid-template-columns: minmax(19rem, 1.9fr) minmax(0, 2.5fr);
+    align-items: start;
+    gap: clamp(2.5rem, 5vw, 5.5rem);
+    padding-inline: max(3rem, 8vw);
+    padding-block: clamp(4rem, 7vw, 6rem);
 }
 
-// ── Left column ─────────────────────────────────────────────
 .sd-left {
     display: flex;
     flex-direction: column;
-    gap: 25px; // Figma: 25px gap between title / subtext / button
-    position: sticky;
-    top: 4rem; // stays in view while right column scrolls
-    align-self: start; // REQUIRED for sticky to work inside a grid
+    align-self: start;
+    gap: 1.5rem;
+    padding-top: 0.25rem;
 }
 
-// Outlined orange stroke title — Figma spec
-// -webkit-text-stroke: 1px #EE5631; color: transparent
 .sd-title {
     margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
     font-family: "Helvetica Neue", $font-helvetica;
-    font-size: clamp(36px, 5.5vw, 90px); // fluid: 90px at 1920px
+    font-size: clamp(40px, 5.6vw, 90px);
     font-weight: 700;
-    line-height: 0.989; // 89/90 per Figma
+    line-height: 0.98;
     color: transparent;
-    -webkit-text-stroke: 1px #EE5631; // orange stroke
+    -webkit-text-stroke: 1px rgba($white, 0.96);
+    text-wrap: balance;
+}
+
+.sd-title-line-wrap {
+    display: block;
+    overflow: hidden;
+}
+
+.sd-title-line {
+    display: block;
 }
 
 .sd-subtext {
     margin: 0;
-    color: #F5F5F5;
+    max-width: 32rem;
+    color: rgba($white, 0.96);
     font-family: "SF Pro Display", "Helvetica Neue", sans-serif;
-    font-size: clamp(14px, 1.25vw, 20px);
+    font-size: clamp(14px, 1.2vw, 20px);
     font-weight: 300;
-    line-height: 31px;
+    line-height: 1.55;
 }
 
-// ── CTA pill button — same style as SectionTitle / ChefSection ──
 .sd-btn {
-    display: flex;
+    display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 14px;
@@ -66,10 +65,9 @@
     width: fit-content;
     border-radius: 9999px;
     background: transparent;
-    border: 1.5px solid rgba(255, 255, 255, 0.55);
+    border: 1.5px solid rgba($white, 0.55);
     cursor: pointer;
     transition: background 0.3s ease, border-color 0.3s ease;
-
     color: $white;
     font-family: "Poppins", var(--font-poppins), sans-serif;
     font-size: 16px;
@@ -84,34 +82,29 @@
     }
 
     &:hover {
-        background: rgba(255, 255, 255, 0.10);
+        background: rgba($white, 0.10);
         border-color: $white;
     }
 }
 
-// ── Right column — stacked food cards ───────────────────────
 .sd-right {
+    position: relative;
     display: flex;
     flex-direction: column;
-    gap: 1.25rem;
+    gap: 1.2rem;
 }
 
-// ── Individual food card ─────────────────────────────────────
 .sd-card {
     position: relative;
     width: 100%;
-    height: 376px; // Figma desktop: 858×376px
+    height: 376px;
     border-radius: 1.0625rem;
     overflow: hidden;
     cursor: pointer;
-    transition: transform 0.3s ease;
-
-    &:hover {
-        transform: scale(1.01);
-    }
+    transform-origin: 50% 50%;
+    perspective: 1200px;
 }
 
-// Full-cover background image
 .sd-card-img {
     position: absolute;
     inset: 0;
@@ -120,76 +113,72 @@
     img {
         object-fit: cover;
         object-position: center;
+        will-change: transform, filter;
     }
 }
 
-// Dark gradient overlay — fades from transparent top to dark bottom
 .sd-card-overlay {
     position: absolute;
     inset: 0;
     z-index: 1;
     background: linear-gradient(to bottom,
-            rgba(0, 0, 0, 0.0) 0%,
-            rgba(0, 0, 0, 0.25) 40%,
-            rgba(0, 0, 0, 0.72) 100%);
+            rgba($black, 0.04) 0%,
+            rgba($black, 0.24) 40%,
+            rgba($black, 0.72) 100%);
 }
 
-// Bottom content row: text left, arrow right
 .sd-card-content {
     position: absolute;
+    inset-inline: 0;
     bottom: 0;
-    left: 0;
-    right: 0;
     z-index: 2;
     display: flex;
     align-items: flex-end;
     justify-content: space-between;
-    padding: 1.25rem 1.5rem;
     gap: 1rem;
+    padding: 1.3rem 1.5rem;
 }
 
 .sd-card-text {
     display: flex;
     flex-direction: column;
-    gap: 0.2rem;
+    gap: 0.15rem;
     flex: 1;
     min-width: 0;
 }
 
-// Food item title — Poppins 25px 500
 .sd-card-title {
     margin: 0;
     color: $white;
     font-family: "Poppins", var(--font-poppins), sans-serif;
-    font-size: 25px;
+    font-size: clamp(20px, 1.6vw, 25px);
     font-weight: 500;
-    line-height: normal;
+    line-height: 1.02;
 }
 
-// Food item subtitle — SF Pro Display 18px italic 300
 .sd-card-subtitle {
     margin: 0;
-    color: #F5F5F5;
+    color: rgba($white, 0.94);
     font-family: "SF Pro Display", "Helvetica Neue", sans-serif;
-    font-size: 18px;
+    font-size: clamp(13px, 1vw, 18px);
     font-style: italic;
     font-weight: 300;
-    line-height: 31px;
+    line-height: 1.4;
+    max-width: 48rem;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
 }
 
-// Circle arrow button — 25×25 per Figma
 .sd-card-arrow {
     flex-shrink: 0;
-    display: flex;
+    display: inline-flex;
     align-items: center;
     justify-content: center;
     width: 44px;
     height: 44px;
     border-radius: 9999px;
-    border: 1.5px solid rgba(255, 255, 255, 0.55);
+    border: 1.5px solid rgba($white, 0.55);
     background: transparent;
     cursor: pointer;
     transition: background 0.3s ease, border-color 0.3s ease;
@@ -201,60 +190,128 @@
     }
 
     &:hover {
-        background: rgba(255, 255, 255, 0.15);
+        background: rgba($white, 0.15);
         border-color: $white;
     }
 }
 
-// ============================================================
-// RESPONSIVE
-// ============================================================
+.sd-outer.sd-enhanced {
+    .sd-inner {
+        min-height: 100svh;
+        align-items: center;
+        align-content: center;
+    }
+
+    .sd-left {
+        position: relative;
+        top: auto;
+        padding-block: 1rem;
+        align-self: center;
+    }
+
+    .sd-right {
+        display: flex;
+        align-items: center;
+        min-height: 100%;
+        perspective: 1800px;
+    }
+
+    .sd-card,
+    .sd-card-img img,
+    .sd-card-overlay,
+    .sd-card-content,
+    .sd-card-title,
+    .sd-card-subtitle,
+    .sd-card-arrow,
+    .sd-title,
+    .sd-title-line,
+    .sd-subtext,
+    .sd-btn {
+        will-change: transform, opacity, clip-path, filter;
+    }
+
+    @media (min-width: 769px) {
+        .sd-right {
+            display: block;
+        }
+
+        .sd-card {
+            position: absolute;
+            left: 0;
+            right: 0;
+            backface-visibility: hidden;
+            transform-style: preserve-3d;
+        }
+    }
+}
 
 @media (max-width: 1280px) {
     .sd-inner {
-        gap: 3.5rem;
+        gap: 3rem;
+    }
+}
+
+@media (max-width: 1024px) {
+    .sd-inner {
+        grid-template-columns: 1fr;
+        align-items: start;
+        gap: 2.4rem;
+        padding-top: 3.5rem;
+        padding-bottom: 3.5rem;
+    }
+
+    .sd-left {
+        position: static;
+    }
+
+    .sd-right {
+        min-height: auto;
     }
 
     .sd-card {
         height: 300px;
     }
 
-    .sd-card-title {
-        font-size: 22px;
-    }
+    .sd-outer.sd-enhanced {
+        .sd-inner {
+            min-height: auto;
+        }
 
-    .sd-card-subtitle {
-        font-size: 16px;
-    }
-}
+        .sd-left {
+            position: static;
+            padding-block: 0;
+        }
 
-@media (max-width: 1024px) {
-    .sd-inner {
-        grid-template-columns: 1fr; // stack
-        gap: 2.5rem;
-        padding-top: 3.5rem;
-        padding-bottom: 3.5rem;
-    }
+        .sd-right {
+            display: flex;
+            min-height: auto;
+        }
 
-    .sd-left {
-        position: static; // remove sticky on mobile
-    }
-
-    .sd-card {
-        height: 260px;
+        .sd-card {
+            position: relative;
+        }
     }
 }
 
 @media (max-width: 768px) {
     .sd-inner {
         gap: 2rem;
-        padding-top: 2.5rem;
-        padding-bottom: 2.5rem;
+        padding-inline: max(1.25rem, 5vw);
+        padding-top: 2.75rem;
+        padding-bottom: 2.75rem;
+    }
+
+    .sd-title {
+        font-size: clamp(34px, 10vw, 52px);
     }
 
     .sd-card {
         height: 220px;
-        border-radius: 0.75rem;
+        border-radius: 0.85rem;
+    }
+
+    .sd-card-content {
+        padding: 1rem 1.05rem;
     }
 
     .sd-card-title {
@@ -263,7 +320,7 @@
 
     .sd-card-subtitle {
         font-size: 13px;
-        line-height: 22px;
+        line-height: 1.35;
     }
 
     .sd-btn {
@@ -274,16 +331,12 @@
 
 @media (max-width: 480px) {
     .sd-card {
-        height: 180px;
-    }
-
-    .sd-card-content {
-        padding: 1rem;
+        height: 190px;
     }
 
     .sd-card-arrow {
-        width: 36px;
-        height: 36px;
+        width: 38px;
+        height: 38px;
 
         img {
             width: 20px;

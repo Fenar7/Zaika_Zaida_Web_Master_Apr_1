@@ -133,31 +133,36 @@
 
 @media (max-width: 768px) {
     .st-heading {
-        font-size: 30px;
+        font-size: 34px;
     }
 
     .st-subtext {
-        font-size: 15px;
-        line-height: 26px;
+        font-size: 17px;
+        line-height: 28px;
     }
 
     .st-btn {
-        font-size: 14px;
-        padding: 11px 15px;
+        font-size: 15px;
+        padding: 12px 16px;
     }
 
     .st-eyebrow {
-        font-size: 11px;
+        font-size: 12px;
     }
 }
 
 @media (max-width: 480px) {
     .st-heading {
-        font-size: 26px;
+        font-size: 30px;
+    }
+
+    .st-subtext {
+        font-size: 16px;
+        line-height: 27px;
     }
 
     .st-btn {
-        font-size: 13px;
-        padding: 9px 13px;
+        font-size: 14px;
+        padding: 10px 14px;
     }
 }

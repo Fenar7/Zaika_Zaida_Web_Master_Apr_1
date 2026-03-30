@@ -172,7 +172,7 @@ const About = () => {
     }, [])
 
     return (
-        <div ref={sectionRef} className='flex items-center justify-center about-section-container'>
+        <div id="about" ref={sectionRef} className='flex items-center justify-center about-section-container'>
             <div className="about-section container">
 
                 {/* ── Heading Section ── */}

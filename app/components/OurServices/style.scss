@@ -280,17 +280,17 @@
     }
 
     .os-stage-card-title {
-        font-size: 28px;
+        font-size: 32px;
     }
 
     .os-stage-card-desc {
-        font-size: 13px;
-        line-height: 22px;
+        font-size: 15px;
+        line-height: 24px;
     }
 
     .os-stage-card-btn {
-        font-size: 13px;
-        padding: 10px 14px;
+        font-size: 14px;
+        padding: 11px 15px;
     }
 
     .os-section.os-enhanced .os-pin-shell {
@@ -304,11 +304,13 @@
     }
 
     .os-stage-card-title {
-        font-size: 22px;
+        font-size: 26px;
     }
 
     .os-stage-card-desc {
-        display: none;
+        display: block;
+        font-size: 14px;
+        line-height: 22px;
     }
 
     .os-section.os-enhanced .os-pin-shell {

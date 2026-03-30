@@ -1,29 +1,25 @@
 @import "../../styles/variables";
 
-// ============================================================
-// CONTACT CTA SECTION — all "cta-" prefixed
-// ============================================================
-
 .cta-outer {
     background-color: $secondary-brown;
     padding-inline: max(3rem, 10vw);
     padding-top: 2rem;
     padding-bottom: 5rem;
+    overflow: clip;
 }
 
-// ── Card — compact rounded image card (29px radius) ──────────
 .cta-card {
     position: relative;
     width: 100%;
     min-height: 75vh;
-    border-radius: 1.8125rem; // 29px
+    border-radius: 1.8125rem;
     overflow: hidden;
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
+    will-change: transform, opacity;
 }
 
-// Full-cover background image
 .cta-bg-img {
     position: absolute;
     inset: 0;
@@ -32,21 +28,21 @@
     img {
         object-fit: cover;
         object-position: center;
+        will-change: transform, filter;
     }
 }
 
-// Gradient — dark at bottom where content lives
 .cta-overlay {
     position: absolute;
     inset: 0;
     z-index: 1;
     background: linear-gradient(to bottom,
-            rgba(0, 0, 0, 0.05) 0%,
-            rgba(0, 0, 0, 0.25) 40%,
-            rgba(0, 0, 0, 0.68) 100%);
+            rgba($black, 0.04) 0%,
+            rgba($black, 0.22) 38%,
+            rgba($black, 0.68) 100%);
+    will-change: opacity;
 }
 
-// ── Bottom content row ───────────────────────────────────────
 .cta-content {
     position: relative;
     z-index: 2;
@@ -54,10 +50,10 @@
     align-items: flex-end;
     justify-content: space-between;
     gap: 2rem;
-    padding: 1.875rem 2.5rem; // compact inner padding
+    padding: 1.875rem 2.5rem;
+    will-change: transform;
 }
 
-// ── Left — eyebrow + title ───────────────────────────────────
 .cta-left {
     display: flex;
     flex-direction: column;
@@ -65,29 +61,35 @@
     flex: 1;
 }
 
-// Figma: Poppins 16px 400 white
 .cta-eyebrow {
     display: block;
     color: $white;
     font-family: "Poppins", var(--font-poppins), sans-serif;
-    font-size: 1rem; // 16px
+    font-size: 1rem;
     font-weight: 400;
-    font-style: normal;
     line-height: normal;
+    will-change: transform, opacity;
 }
 
-// Figma: Helvetica Neue 60px 400 white
 .cta-title {
     margin: 0;
     color: $white;
     font-family: "Helvetica Neue", $font-helvetica;
-    font-size: clamp(1.875rem, 3.5vw, 3.75rem); // 60px at 1920px
+    font-size: clamp(1.875rem, 3.5vw, 3.75rem);
     font-weight: 400;
-    font-style: normal;
     line-height: normal;
 }
 
-// ── Right — subtext + buttons ────────────────────────────────
+.cta-title-line-wrap {
+    display: block;
+    overflow: hidden;
+}
+
+.cta-title-line {
+    display: block;
+    will-change: transform, opacity;
+}
+
 .cta-right {
     display: flex;
     flex-direction: column;
@@ -99,22 +101,21 @@
 
 .cta-subtext {
     margin: 0;
-    color: #F5F5F5;
+    color: rgba($white, 0.96);
     font-family: "SF Pro Display", "Helvetica Neue", sans-serif;
     font-size: clamp(0.875rem, 1vw, 1.0625rem);
     font-weight: 300;
     line-height: 1.6;
     text-align: right;
+    will-change: transform, opacity, filter;
 }
 
-// ── Button row — exact Hero pill styling ─────────────────────
 .cta-buttons {
     display: flex;
     align-items: center;
     gap: 0.875rem;
 }
 
-// Shared pill base — mirrors Hero button base
 .cta-btn {
     display: flex;
     align-items: center;
@@ -125,11 +126,11 @@
     cursor: pointer;
     transition: background 0.3s ease, border-color 0.3s ease, color 0.3s ease;
     font-family: "Poppins", var(--font-poppins), sans-serif;
-    font-size: 1rem; // 16px
+    font-size: 1rem;
     font-weight: 500;
-    font-style: normal;
     line-height: normal;
     color: $white;
+    will-change: transform, opacity, filter;
 
     svg {
         width: 19px;
@@ -138,32 +139,26 @@
         flex-shrink: 0;
     }
 
-    // Menu — transparent + faint white border (mirrors Hero .btn-menu)
     &--outline {
         background: transparent;
-        border: 1.5px solid rgba(255, 255, 255, 0.55);
+        border: 1.5px solid rgba($white, 0.55);
 
         &:hover {
-            background: rgba(255, 255, 255, 0.12);
+            background: rgba($white, 0.12);
             border-color: $white;
         }
     }
 
-    // Contact us — red filled (mirrors Hero .btn-contact using $primary-red)
     &--filled {
         background: $primary-red;
         border: 1.5px solid $primary-red;
 
         &:hover {
-            background: #c8151c;
-            border-color: #c8151c;
+            background: $primary-red;
+            border-color: $primary-red;
         }
     }
 }
-
-// ============================================================
-// RESPONSIVE
-// ============================================================
 
 @media (max-width: 1280px) {
     .cta-card {
@@ -198,6 +193,7 @@
     .cta-outer {
         padding-top: 1rem;
         padding-bottom: 3rem;
+        padding-inline: max(1.25rem, 5vw);
     }
 
     .cta-card {

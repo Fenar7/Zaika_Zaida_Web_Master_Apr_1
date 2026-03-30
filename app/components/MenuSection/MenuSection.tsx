@@ -62,9 +62,22 @@ const MenuSection = () => {
 
     useEffect(() => {
         if (!emblaApi) return
+
+        const syncScrollState = () => {
+            setCanScrollPrev(emblaApi.canScrollPrev())
+            setCanScrollNext(emblaApi.canScrollNext())
+        }
+
         emblaApi.on('select', onSelect)
         emblaApi.on('reInit', onSelect)
-        onSelect()
+
+        const frame = window.requestAnimationFrame(syncScrollState)
+
+        return () => {
+            window.cancelAnimationFrame(frame)
+            emblaApi.off('select', onSelect)
+            emblaApi.off('reInit', onSelect)
+        }
     }, [emblaApi, onSelect])
 
     useEffect(() => {
@@ -220,7 +233,7 @@ const MenuSection = () => {
     const scrollNext = useCallback(() => emblaApi?.scrollNext(), [emblaApi])
 
     return (
-        <div ref={sectionRef} className="ms-outer">
+        <div id="menu" ref={sectionRef} className="ms-outer">
 
             {/* ── Title row (reusable SectionTitle) ── */}
             <div className="ms-title-wrap">
