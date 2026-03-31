@@ -11,33 +11,27 @@ gsap.registerPlugin(ScrollTrigger)
 const dishes = [
     {
         id: 1,
-        image: '/images/about-image-1.png',
+        image: '/images/salt-chicken.png',
         title: 'Salt Chicken',
         subtitle: 'Salt crust chicken fried chicken premium plating dark background',
     },
     {
         id: 2,
-        image: '/images/about-image-1.png',
+        image: '/images/infused-chicken.png',
         title: 'Infused Chicken',
         subtitle: 'Spice marinated roasted chicken premium plating moody lighting',
     },
     {
         id: 3,
-        image: '/images/about-image-1.png',
-        title: 'Malabar Biryani',
-        subtitle: 'Layered saffron rice slow-cooked with spiced chicken and caramelised onion',
+        image: '/images/malabar-chicken-biriyani.png',
+        title: 'Malabar Chicken Biriyani',
+        subtitle: 'Malabar chicken biryani premium restaurant plating steam closeup',
     },
     {
         id: 4,
-        image: '/images/about-image-1.png',
-        title: 'Pepper Roast',
-        subtitle: 'Black pepper gloss, roasted aromatics, and a deep smoky finish',
-    },
-    {
-        id: 5,
-        image: '/images/about-image-1.png',
-        title: 'Signature Grill',
-        subtitle: 'Fire-finished cuts with infused spice oils and a cleaner premium bite',
+        image: '/images/charcoal-pepper.png',
+        title: 'Charcoal Pepper Grill Chicken',
+        subtitle: 'Charcoal grilled chicken pepper glaze fine dining plating',
     },
 ]
 
