@@ -94,10 +94,10 @@
     inset: auto 0 0;
     z-index: 2;
     display: grid;
-    grid-template-columns: 1.3fr 0.7fr;
+    grid-template-columns: 1.6fr 0.4fr;
     align-items: end;
-    gap: 2rem;
-    padding: 2.5rem var(--os-gutter);
+    gap: 3rem;
+    padding: 3rem var(--os-gutter);
 }
 
 .os-stage-card-left {
@@ -109,28 +109,28 @@
     margin: 0;
     color: $white;
     font-family: "Helvetica Neue", $font-helvetica;
-    font-size: 48px;
+    font-size: 52px;
     font-weight: 400;
-    line-height: 1.02;
+    line-height: 1;
     text-transform: capitalize;
-    max-width: 14ch;
+    max-width: 22ch;
 }
 
 .os-stage-card-right {
     display: flex;
     flex-direction: column;
     align-items: flex-end;
-    gap: 1rem;
+    gap: 1.25rem;
 }
 
 .os-stage-card-desc {
     margin: 0;
-    color: rgba(255, 255, 255, 0.88);
+    color: rgba(255, 255, 255, 0.92);
     font-family: "SF Pro Display", "Helvetica Neue", sans-serif;
-    font-size: 19px;
+    font-size: 22px;
     font-weight: 300;
-    line-height: 31px;
-    max-width: 480px;
+    line-height: 1.45;
+    max-width: 520px;
     text-align: right;
 }
 
