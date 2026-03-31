@@ -64,8 +64,8 @@ const OurServices = () => {
             mobile?: boolean
           }
 
-          const startScale = desktop ? 0.42 : tablet ? 0.58 : 0.82
-          const startY = desktop ? 280 : tablet ? 180 : 70
+          const startScale = desktop ? 0.42 : tablet ? 0.58 : 0.9
+          const startY = desktop ? 280 : tablet ? 180 : 40
           const cardTitleY = desktop ? 54 : tablet ? 34 : 18
           const cardBodyY = desktop ? 44 : tablet ? 28 : 14
           const titleExitY = desktop ? -110 : tablet ? -72 : -34
@@ -107,8 +107,8 @@ const OurServices = () => {
               ? 'inset(16% 14% 14% 14% round 28px)'
               : tablet
                 ? 'inset(11% 10% 11% 10% round 20px)'
-                : 'inset(6% 6% 6% 6% round 16px)',
-            borderRadius: desktop ? '1.75rem' : tablet ? '1.25rem' : '1rem',
+                : 'inset(4% 4% 4% 4% round 12px)',
+            borderRadius: desktop ? '1.75rem' : tablet ? '1.25rem' : '0.75rem',
           })
           gsap.set('.os-stage-card-image img', {
             scale: desktop ? 1.22 : 1.12,
@@ -170,7 +170,7 @@ const OurServices = () => {
               start: 'top top',
               end: pinDistance,
               pin: '.os-pin-shell',
-              scrub: desktop ? 0.22 : tablet ? 0.18 : 0.14,
+              scrub: desktop ? 0.22 : tablet ? 0.18 : 0.2,
               anticipatePin: 1,
               invalidateOnRefresh: true,
             },
@@ -194,7 +194,7 @@ const OurServices = () => {
                 duration: 0.16,
               }, start)
               .to(`.os-stage-card--${cardNumber} .os-stage-card-shell`, {
-                clipPath: 'inset(0% 0% 0% 0% round 0px)',
+                clipPath: 'inset(0%)',
                 borderRadius: 0,
                 duration: 0.16,
               }, start)
