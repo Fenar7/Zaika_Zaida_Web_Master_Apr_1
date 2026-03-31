@@ -121,10 +121,10 @@
     position: absolute;
     inset: 0;
     z-index: 1;
-    background: linear-gradient(to bottom,
-            rgba($black, 0.04) 0%,
-            rgba($black, 0.24) 40%,
-            rgba($black, 0.72) 100%);
+    background: linear-gradient(to top,
+            rgba($black, 0.82) 0%,
+            rgba($black, 0.48) 35%,
+            rgba($black, 0) 65%);
 }
 
 .sd-card-content {
@@ -136,13 +136,13 @@
     align-items: flex-end;
     justify-content: space-between;
     gap: 1rem;
-    padding: 1.3rem 1.5rem;
+    padding: 1.5rem 1.8rem;
 }
 
 .sd-card-text {
     display: flex;
     flex-direction: column;
-    gap: 0.15rem;
+    gap: 0.25rem;
     flex: 1;
     min-width: 0;
 }
@@ -151,19 +151,19 @@
     margin: 0;
     color: $white;
     font-family: "Poppins", var(--font-poppins), sans-serif;
-    font-size: clamp(20px, 1.6vw, 25px);
+    font-size: clamp(22px, 1.8vw, 28px);
     font-weight: 500;
-    line-height: 1.02;
+    line-height: 1.05;
 }
 
 .sd-card-subtitle {
     margin: 0;
     color: rgba($white, 0.94);
     font-family: "SF Pro Display", "Helvetica Neue", sans-serif;
-    font-size: clamp(13px, 1vw, 18px);
+    font-size: clamp(14.5px, 1.1vw, 19px);
     font-style: italic;
     font-weight: 300;
-    line-height: 1.4;
+    line-height: 1.45;
     max-width: 48rem;
     white-space: nowrap;
     overflow: hidden;
