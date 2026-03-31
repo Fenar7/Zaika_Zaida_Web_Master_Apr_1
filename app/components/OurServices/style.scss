@@ -86,12 +86,7 @@
 .os-stage-card-overlay {
     position: absolute;
     inset: 0;
-    background:
-        linear-gradient(to top,
-            rgba(7, 3, 3, 0.92) 0%,
-            rgba(7, 3, 3, 0.54) 36%,
-            rgba(7, 3, 3, 0.18) 62%,
-            rgba(7, 3, 3, 0.04) 100%);
+    background: linear-gradient(to top, rgba(8, 5, 5, 0.8) 0%, rgba(8, 5, 5, 0) 40%);
 }
 
 .os-stage-card-content {
@@ -99,7 +94,7 @@
     inset: auto 0 0;
     z-index: 2;
     display: grid;
-    grid-template-columns: 1.12fr 0.88fr;
+    grid-template-columns: 1.3fr 0.7fr;
     align-items: end;
     gap: 2rem;
     padding: 2.5rem var(--os-gutter);
@@ -118,7 +113,7 @@
     font-weight: 400;
     line-height: 1.02;
     text-transform: capitalize;
-    max-width: 12ch;
+    max-width: 14ch;
 }
 
 .os-stage-card-right {
@@ -132,7 +127,7 @@
     margin: 0;
     color: rgba(255, 255, 255, 0.88);
     font-family: "SF Pro Display", "Helvetica Neue", sans-serif;
-    font-size: 18px;
+    font-size: 19px;
     font-weight: 300;
     line-height: 31px;
     max-width: 480px;
