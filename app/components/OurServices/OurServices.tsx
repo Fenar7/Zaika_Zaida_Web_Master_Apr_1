@@ -115,7 +115,7 @@ const OurServices = () => {
             filter: 'brightness(0.72) saturate(1.04)',
           })
           gsap.set('.os-stage-card-overlay', {
-            opacity: desktop ? 0.72 : 0.78,
+            opacity: desktop ? 0.88 : 0.92,
           })
           gsap.set('.os-stage-card-title', {
             y: cardTitleY,
@@ -204,7 +204,7 @@ const OurServices = () => {
                 duration: 0.16,
               }, start)
               .to(`.os-stage-card--${cardNumber} .os-stage-card-overlay`, {
-                opacity: desktop ? 0.34 : 0.42,
+                opacity: desktop ? 0.85 : 0.9,
                 duration: 0.14,
               }, start + 0.02)
               .to(`.os-stage-card--${cardNumber} .os-stage-card-title`, {
