@@ -165,7 +165,7 @@ const ContactCtaSection = () => {
             <div className="cta-card">
                 <div className="cta-bg-img">
                     <Image
-                        src="/images/about-image-1.png"
+                        src="/images/bottom-setion-image.png"
                         alt=""
                         fill
                         style={{ objectFit: 'cover', objectPosition: 'center' }}
