@@ -12,26 +12,34 @@ gsap.registerPlugin(ScrollTrigger)
 const services = [
   {
     id: 1,
-    image: '/images/about-image-1.png',
-    title: 'Weddings & Destination Celebrations',
+    image: '/images/services/corporate-events.png',
+    title: 'Corporate Events & Business Programs',
     description:
       'Signature chicken specials, Malabar classics, and bold infused favourites—crafted for depth, aroma, and a clean finish.',
     buttonLabel: 'Connect With Us',
   },
   {
     id: 2,
-    image: '/images/about-image-1.png',
-    title: 'Private Dining & Signature Hosting',
+    image: '/images/services/birthdays.png',
+    title: 'Birthdays, Private Parties & Family Hosting',
     description:
-      'Curated menus, elevated plating, and controlled service rhythm built for intimate gatherings with a premium finish.',
+      'Signature chicken specials, Malabar classics, and bold infused favourites—crafted for depth, aroma, and a clean finish.',
     buttonLabel: 'Connect With Us',
   },
   {
     id: 3,
-    image: '/images/about-image-1.png',
-    title: 'Corporate Events & Premium Catering',
+    image: '/images/services/weddings.png',
+    title: 'Weddings & Destination Celebrations',
     description:
-      'Large-format catering with disciplined consistency, richer flavour, and event-ready execution from first plate to last.',
+      'Signature chicken specials, Malabar classics, and bold infused favourites—crafted for depth, aroma, and a clean finish.',
+    buttonLabel: 'Connect With Us',
+  },
+  {
+    id: 4,
+    image: '/images/services/live-counter.png',
+    title: 'Live Counters & On-Site Service',
+    description:
+      'Signature chicken specials, Malabar classics, and bold infused favourites—crafted for depth, aroma, and a clean finish.',
     buttonLabel: 'Connect With Us',
   },
 ]
@@ -70,10 +78,10 @@ const OurServices = () => {
           const cardBodyY = desktop ? 44 : tablet ? 28 : 14
           const titleExitY = desktop ? -110 : tablet ? -72 : -34
           const pinDistance = desktop
-            ? `+=${window.innerHeight * 6.2}`
+            ? `+=${window.innerHeight * 8.2}`
             : tablet
-              ? `+=${window.innerHeight * 5.2}`
-              : `+=${window.innerHeight * 4.2}`
+              ? `+=${window.innerHeight * 7.2}`
+              : `+=${window.innerHeight * 6.2}`
 
           gsap.set('.os-title-layer .st-eyebrow', {
             y: 16,
@@ -236,7 +244,8 @@ const OurServices = () => {
 
           buildCardSequence(1, 0.08, true)
           buildCardSequence(2, 0.58, true)
-          buildCardSequence(3, 1.08, false)
+          buildCardSequence(3, 1.08, true)
+          buildCardSequence(4, 1.58, false)
         }
       )
     }, sectionRef)
@@ -254,7 +263,7 @@ const OurServices = () => {
           <SectionTitle
             eyebrow="OUR SERVICES"
             heading="For Every Kind of Moments"
-            buttonLabel="Book Now"
+            buttonLabel="Connect With Us"
             subtext="Signature chicken specials, Malabar classics, and bold infused favourites—crafted for depth, aroma, and a clean finish."
           />
         </div>
