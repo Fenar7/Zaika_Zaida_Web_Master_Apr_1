@@ -114,9 +114,6 @@ const OurServices = () => {
             scale: desktop ? 1.22 : 1.12,
             filter: 'brightness(0.72) saturate(1.04)',
           })
-          gsap.set('.os-stage-card-overlay', {
-            opacity: desktop ? 0.88 : 0.92,
-          })
           gsap.set('.os-stage-card-title', {
             y: cardTitleY,
             opacity: 0,
@@ -203,10 +200,6 @@ const OurServices = () => {
                 filter: 'brightness(1) saturate(1)',
                 duration: 0.16,
               }, start)
-              .to(`.os-stage-card--${cardNumber} .os-stage-card-overlay`, {
-                opacity: desktop ? 0.85 : 0.9,
-                duration: 0.14,
-              }, start + 0.02)
               .to(`.os-stage-card--${cardNumber} .os-stage-card-title`, {
                 y: 0,
                 opacity: 1,
@@ -230,10 +223,6 @@ const OurServices = () => {
                   scale: desktop ? 0.92 : tablet ? 0.94 : 0.965,
                   opacity: 0,
                   duration: 0.12,
-                }, start + 0.34)
-                .to(`.os-stage-card--${cardNumber} .os-stage-card-overlay`, {
-                  opacity: desktop ? 0.78 : 0.82,
-                  duration: 0.1,
                 }, start + 0.34)
                 .to(`.os-stage-card--${cardNumber} .os-stage-card-title, .os-stage-card--${cardNumber} .os-stage-card-desc, .os-stage-card--${cardNumber} .os-stage-card-btn`, {
                   opacity: 0,

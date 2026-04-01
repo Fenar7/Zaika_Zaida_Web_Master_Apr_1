@@ -76,23 +76,32 @@
     min-height: inherit;
     overflow: hidden;
     background: #140908;
+    z-index: 1;
 }
 
 .os-stage-card-image {
     position: absolute;
     inset: 0;
+    z-index: 0;
 }
 
 .os-stage-card-overlay {
     position: absolute;
     inset: 0;
-    background: linear-gradient(to top, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.48) 35%, rgba(0, 0, 0, 0) 65%);
+    z-index: 10;
+    pointer-events: none;
+    background: linear-gradient(to top, 
+        rgba(0, 0, 0, 1) 0%, 
+        rgba(0, 0, 0, 1) 30%, 
+        rgba(0, 0, 0, 0.9) 50%, 
+        rgba(0, 0, 0, 0) 90%
+    );
 }
 
 .os-stage-card-content {
     position: absolute;
     inset: auto 0 0;
-    z-index: 2;
+    z-index: 20;
     display: grid;
     grid-template-columns: 1.1fr 0.9fr;
     align-items: end;
