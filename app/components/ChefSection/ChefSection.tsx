@@ -30,26 +30,27 @@ const ChefSection = () => {
                     mobile: '(max-width: 768px)',
                 },
                 (context) => {
-                    const { desktop, tablet } = context.conditions as {
+                    const { desktop, tablet, mobile } = context.conditions as {
                         desktop?: boolean
                         tablet?: boolean
+                        mobile?: boolean
                     }
 
-                    const startScale = desktop ? 0.36 : tablet ? 0.5 : 0.72
+                    const startScale = desktop ? 0.36 : tablet ? 0.5 : 0.82
                     const startY = 0
-                    const stageTint = desktop ? 0.28 : tablet ? 0.22 : 0.16
-                    const titleY = desktop ? 42 : tablet ? 28 : 16
-                    const bodyY = desktop ? 32 : tablet ? 22 : 14
+                    const stageTint = desktop ? 0.28 : tablet ? 0.22 : 0.12
+                    const titleY = desktop ? 42 : tablet ? 28 : 10
+                    const bodyY = desktop ? 32 : tablet ? 22 : 10
                     const pinDistance = desktop
                         ? `+=${window.innerHeight * 2.15}`
                         : tablet
                             ? `+=${window.innerHeight * 1.7}`
-                            : `+=${window.innerHeight * 1.3}`
+                            : `+=${window.innerHeight * 1.02}`
                     const startInset = desktop
                         ? 'inset(16% 17% 16% 17% round 34px)'
                         : tablet
                             ? 'inset(12% 13% 12% 13% round 28px)'
-                            : 'inset(5% 5% 5% 5% round 16px)'
+                            : 'inset(3% 3% 3% 3% round 14px)'
                     const endStart = 'top top'
 
                     gsap.set('.cs-stage-fill', {
@@ -85,8 +86,9 @@ const ChefSection = () => {
                             start: endStart,
                             end: pinDistance,
                             pin: '.cs-pin-shell',
-                            scrub: desktop ? 0.28 : tablet ? 0.22 : 0.18,
+                            scrub: desktop ? 0.28 : tablet ? 0.22 : 0.12,
                             anticipatePin: 1,
+                            fastScrollEnd: mobile,
                             invalidateOnRefresh: true,
                         },
                     })
@@ -118,34 +120,34 @@ const ChefSection = () => {
                             filter: 'brightness(1) saturate(1)',
                             duration: desktop ? 0.4 : tablet ? 0.34 : 0.28,
                         }, 'card-settle')
-                        .addLabel('content-reveal', 0.5)
+                        .addLabel('content-reveal', mobile ? 0.42 : 0.5)
                         .to('.cs-title', {
                             y: 0,
                             opacity: 1,
-                            duration: 0.08,
+                            duration: mobile ? 0.1 : 0.08,
                         }, 'content-reveal')
                         .to('.cs-subtext', {
                             y: 0,
                             opacity: 1,
-                            duration: 0.08,
-                        }, 'content-reveal+=0.05')
+                            duration: mobile ? 0.12 : 0.08,
+                        }, mobile ? 'content-reveal+=0.08' : 'content-reveal+=0.05')
                         .to('.cs-btn', {
                             y: 0,
                             opacity: 1,
-                            duration: 0.08,
-                        }, 'content-reveal+=0.1')
+                            duration: mobile ? 0.12 : 0.08,
+                        }, mobile ? 'content-reveal+=0.16' : 'content-reveal+=0.1')
                         .to('.cs-chef-info', {
                             y: 0,
                             opacity: 1,
-                            duration: 0.08,
-                        }, 'content-reveal+=0.14')
+                            duration: mobile ? 0.12 : 0.08,
+                        }, mobile ? 'content-reveal+=0.22' : 'content-reveal+=0.14')
                         .to('.cs-title', {
                             WebkitTextStrokeColor: '#ffffff',
                             backgroundSize: '100% 100%',
-                            duration: 0.22,
+                            duration: mobile ? 0.18 : 0.22,
                             ease: 'power2.out',
-                        }, 'content-reveal+=0.2')
-                        .addLabel('hold', 0.66)
+                        }, mobile ? 'content-reveal+=0.12' : 'content-reveal+=0.2')
+                        .addLabel('hold', mobile ? 0.74 : 0.66)
                         .to({}, {
                             duration: desktop ? 0.34 : tablet ? 0.3 : 0.24,
                         }, 'hold')

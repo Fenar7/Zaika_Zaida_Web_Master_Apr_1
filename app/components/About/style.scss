@@ -242,18 +242,33 @@
     .title-regular,
     .title-mixed {
         font-size: 34px;
+        line-height: 1.08;
     }
 
     .title-line .title-line-accent {
         width: 72px;
     }
 
+    .title-container {
+        gap: 0.45rem;
+    }
+
+    .title-line {
+        gap: 0.55rem;
+    }
+
+    .title-line--first,
+    .title-line--second {
+        flex-wrap: nowrap;
+    }
+
     .pill-image {
+        align-self: center;
 
         &.pill-right img,
         &.pill-left img {
-            width: 100px;
-            height: 38px;
+            width: 92px;
+            height: 34px;
         }
     }
 
@@ -290,23 +305,29 @@
 
     .title-regular,
     .title-mixed {
-        font-size: 28px;
+        font-size: 25px;
+        line-height: 1.1;
     }
 
     .title-line {
-        gap: 0.5rem;
+        gap: 0.4rem;
 
         .title-line-accent {
-            width: 48px;
+            width: 32px;
         }
+    }
+
+    .title-line--first,
+    .title-line--second {
+        align-items: center;
     }
 
     .pill-image {
 
         &.pill-right img,
         &.pill-left img {
-            width: 80px;
-            height: 30px;
+            width: 68px;
+            height: 28px;
         }
     }
 

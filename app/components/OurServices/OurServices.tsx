@@ -66,40 +66,55 @@ const OurServices = () => {
           mobile: '(max-width: 768px)',
         },
         (context) => {
-          const { desktop, tablet } = context.conditions as {
+          const { desktop, tablet, mobile } = context.conditions as {
             desktop?: boolean
             tablet?: boolean
             mobile?: boolean
           }
 
-          const startScale = desktop ? 0.42 : tablet ? 0.58 : 0.9
-          const startY = desktop ? 280 : tablet ? 180 : 40
-          const cardTitleY = desktop ? 54 : tablet ? 34 : 18
-          const cardBodyY = desktop ? 44 : tablet ? 28 : 14
-          const titleExitY = desktop ? -110 : tablet ? -72 : -34
+          const startScale = desktop ? 0.42 : tablet ? 0.58 : 0.84
+          const startY = desktop ? 280 : tablet ? 180 : 64
+          const cardTitleY = desktop ? 54 : tablet ? 34 : 20
+          const cardBodyY = desktop ? 44 : tablet ? 28 : 16
+          const titleExitY = desktop ? -110 : tablet ? -72 : -28
           const pinDistance = desktop
             ? `+=${window.innerHeight * 8.2}`
             : tablet
               ? `+=${window.innerHeight * 7.2}`
-              : `+=${window.innerHeight * 6.2}`
+              : `+=${window.innerHeight * 8.6}`
+          const stageClip = desktop
+            ? 'inset(16% 14% 14% 14% round 28px)'
+            : tablet
+              ? 'inset(11% 10% 11% 10% round 20px)'
+              : 'inset(6% 4% 10% 4% round 18px)'
+          const stageScale = desktop ? 1.22 : tablet ? 1.12 : 1.08
+          const stageFilter = desktop ? 'brightness(0.72) saturate(1.04)' : mobile ? 'brightness(0.8) saturate(1.02)' : 'brightness(0.74) saturate(1.03)'
+          const titleLayerExitDuration = mobile ? 0.12 : 0.18
+          const cardEnterDuration = mobile ? 0.2 : 0.16
+          const cardRevealDuration = mobile ? 0.1 : 0.08
+          const cardBodyRevealDuration = mobile ? 0.1 : 0.08
+          const cardHoldDuration = mobile ? 0.2 : 0.12
+          const cardReleaseDuration = mobile ? 0.16 : 0.12
+          const cardReleaseY = desktop ? -48 : tablet ? -30 : -22
+          const cardReleaseScale = desktop ? 0.92 : tablet ? 0.94 : 0.955
 
           gsap.set('.os-title-layer .st-eyebrow', {
             y: 16,
             opacity: 0,
           })
           gsap.set('.os-title-layer .st-heading', {
-            y: desktop ? 88 : tablet ? 56 : 30,
+            y: desktop ? 88 : tablet ? 56 : 24,
             opacity: 0,
             clipPath: 'inset(0% 0% 100% 0%)',
           })
           gsap.set('.os-title-layer .st-btn', {
-            y: 22,
+            y: mobile ? 16 : 22,
             opacity: 0,
             scale: 0.92,
             clipPath: 'inset(0% 0% 100% 0% round 999px)',
           })
           gsap.set('.os-title-layer .st-subtext', {
-            y: desktop ? 42 : 24,
+            y: desktop ? 42 : tablet ? 24 : 18,
             opacity: 0,
             clipPath: 'inset(0% 0% 100% 0%)',
           })
@@ -111,16 +126,12 @@ const OurServices = () => {
             transformOrigin: '50% 100%',
           })
           gsap.set('.os-stage-card-shell', {
-            clipPath: desktop
-              ? 'inset(16% 14% 14% 14% round 28px)'
-              : tablet
-                ? 'inset(11% 10% 11% 10% round 20px)'
-                : 'inset(4% 4% 4% 4% round 12px)',
+            clipPath: stageClip,
             borderRadius: desktop ? '1.75rem' : tablet ? '1.25rem' : '0.75rem',
           })
           gsap.set('.os-stage-card-image img', {
-            scale: desktop ? 1.22 : 1.12,
-            filter: 'brightness(0.72) saturate(1.04)',
+            scale: stageScale,
+            filter: stageFilter,
           })
           gsap.set('.os-stage-card-title', {
             y: cardTitleY,
@@ -135,7 +146,7 @@ const OurServices = () => {
             defaults: { ease: 'power3.out' },
             scrollTrigger: {
               trigger: section,
-              start: desktop ? 'top 82%' : 'top 88%',
+              start: desktop ? 'top 82%' : mobile ? 'top 90%' : 'top 88%',
               once: true,
             },
           })
@@ -175,8 +186,9 @@ const OurServices = () => {
               start: 'top top',
               end: pinDistance,
               pin: '.os-pin-shell',
-              scrub: desktop ? 0.22 : tablet ? 0.18 : 0.2,
+              scrub: desktop ? 0.22 : tablet ? 0.18 : 0.12,
               anticipatePin: 1,
+              fastScrollEnd: mobile,
               invalidateOnRefresh: true,
             },
           })
@@ -184,7 +196,7 @@ const OurServices = () => {
           masterTl.to('.os-title-layer', {
             y: titleExitY,
             opacity: 0,
-            duration: 0.18,
+            duration: titleLayerExitDuration,
           }, 0.02)
 
           const buildCardSequence = (cardNumber: number, start: number, withRelease: boolean) => {
@@ -196,56 +208,63 @@ const OurServices = () => {
                 y: 0,
                 scale: 1,
                 opacity: 1,
-                duration: 0.16,
+                duration: cardEnterDuration,
               }, start)
               .to(`.os-stage-card--${cardNumber} .os-stage-card-shell`, {
                 clipPath: 'inset(0%)',
                 borderRadius: 0,
-                duration: 0.16,
+                duration: cardEnterDuration,
               }, start)
               .to(`.os-stage-card--${cardNumber} .os-stage-card-image img`, {
                 scale: 1,
                 filter: 'brightness(1) saturate(1)',
-                duration: 0.16,
+                duration: cardEnterDuration,
               }, start)
               .to(`.os-stage-card--${cardNumber} .os-stage-card-title`, {
                 y: 0,
                 opacity: 1,
-                duration: 0.08,
-              }, start + 0.08)
+                duration: cardRevealDuration,
+              }, start + (mobile ? 0.1 : 0.08))
               .to(`.os-stage-card--${cardNumber} .os-stage-card-desc, .os-stage-card--${cardNumber} .os-stage-card-btn`, {
                 y: 0,
                 opacity: 1,
-                duration: 0.08,
+                duration: cardBodyRevealDuration,
                 stagger: 0.02,
-              }, start + 0.1)
+              }, start + (mobile ? 0.16 : 0.1))
               .to(`.os-stage-card--${cardNumber}`, {
                 scale: 1,
-                duration: 0.12,
-              }, start + 0.18)
+                duration: cardHoldDuration,
+              }, start + (mobile ? 0.24 : 0.18))
 
             if (withRelease) {
               masterTl
                 .to(`.os-stage-card--${cardNumber}`, {
-                  y: desktop ? -48 : tablet ? -30 : -16,
-                  scale: desktop ? 0.92 : tablet ? 0.94 : 0.965,
+                  y: cardReleaseY,
+                  scale: cardReleaseScale,
                   opacity: 0,
-                  duration: 0.12,
-                }, start + 0.34)
+                  duration: cardReleaseDuration,
+                }, start + (mobile ? 0.52 : 0.34))
                 .to(`.os-stage-card--${cardNumber} .os-stage-card-title, .os-stage-card--${cardNumber} .os-stage-card-desc, .os-stage-card--${cardNumber} .os-stage-card-btn`, {
                   opacity: 0,
                   duration: 0.08,
-                }, start + 0.34)
+                }, start + (mobile ? 0.5 : 0.34))
                 .set(`.os-stage-card--${cardNumber}`, {
                   visibility: 'hidden',
-                }, start + 0.48)
+                }, start + (mobile ? 0.72 : 0.48))
             }
           }
 
-          buildCardSequence(1, 0.08, true)
-          buildCardSequence(2, 0.58, true)
-          buildCardSequence(3, 1.08, true)
-          buildCardSequence(4, 1.58, false)
+          if (mobile) {
+            buildCardSequence(1, 0.1, true)
+            buildCardSequence(2, 0.9, true)
+            buildCardSequence(3, 1.7, true)
+            buildCardSequence(4, 2.5, false)
+          } else {
+            buildCardSequence(1, 0.08, true)
+            buildCardSequence(2, 0.58, true)
+            buildCardSequence(3, 1.08, true)
+            buildCardSequence(4, 1.58, false)
+          }
         }
       )
     }, sectionRef)

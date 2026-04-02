@@ -228,35 +228,45 @@
     }
 
     .cs-inner {
-        gap: 1.5rem;
-        padding-top: 1.5rem;
-        padding-bottom: 1.5rem;
+        gap: 1rem;
+        padding-inline: 1rem;
+        padding-top: 1rem;
+        padding-bottom: 1rem;
     }
 
     .cs-image-wrap {
-        min-height: 18rem;
+        min-height: 14rem;
     }
 
     .cs-title {
-        font-size: clamp(30px, 9vw, 42px);
+        font-size: clamp(28px, 8.2vw, 38px);
+        line-height: 1;
     }
 
     .cs-subtext {
-        font-size: 15px;
-        line-height: 1.6;
+        font-size: 14px;
+        line-height: 1.52;
     }
 
     .cs-btn {
         font-size: 14px;
-        padding: 11px 15px;
+        padding: 10px 14px;
     }
 
     .cs-chef-name {
-        font-size: 18px;
+        font-size: 16px;
     }
 
     .cs-chef-role {
         font-size: 14px;
+    }
+
+    .cs-content {
+        gap: 1.25rem;
+    }
+
+    .cs-main {
+        gap: 1rem;
     }
 
     .cs-outer.cs-enhanced .cs-pin-shell {
@@ -265,6 +275,50 @@
     }
 
     .cs-outer.cs-enhanced .cs-inner {
-        min-height: min(76svh, 48rem);
+        min-height: min(86svh, 44rem);
+    }
+}
+
+@media (max-width: 480px) {
+    .cs-card-shell {
+        max-width: calc(100% - 0.75rem);
+    }
+
+    .cs-inner {
+        gap: 0.9rem;
+        padding-inline: 0.9rem;
+        padding-top: 0.9rem;
+        padding-bottom: 0.9rem;
+    }
+
+    .cs-image-wrap {
+        min-height: 13rem;
+    }
+
+    .cs-title {
+        font-size: 32px;
+    }
+
+    .cs-subtext {
+        font-size: 13.5px;
+        line-height: 1.48;
+    }
+
+    .cs-btn {
+        gap: 10px;
+        font-size: 13px;
+        padding: 9px 13px;
+    }
+
+    .cs-chef-name {
+        font-size: 15px;
+    }
+
+    .cs-chef-role {
+        font-size: 13px;
+    }
+
+    .cs-outer.cs-enhanced .cs-inner {
+        min-height: min(88svh, 42rem);
     }
 }

@@ -26,25 +26,25 @@ const About = () => {
                     mobile: '(max-width: 768px)',
                 },
                 (context) => {
-                    const { desktop } = context.conditions as { desktop?: boolean; mobile?: boolean }
-                    const introEnd = desktop ? 'top 46%' : 'top 60%'
-                    const imageEnd = desktop ? 'bottom 38%' : 'bottom 52%'
+                    const { desktop, mobile } = context.conditions as { desktop?: boolean; mobile?: boolean }
+                    const introEnd = desktop ? 'top 46%' : 'top 68%'
+                    const imageEnd = desktop ? 'bottom 38%' : 'bottom 60%'
 
                     gsap.set('.about-title-word', {
-                        yPercent: 105,
-                        xPercent: (index) => (index % 2 === 0 ? -10 : 10),
-                        rotateX: -58,
-                        skewX: (index) => (index % 2 === 0 ? -8 : 8),
+                        yPercent: mobile ? 88 : 105,
+                        xPercent: (index) => (index % 2 === 0 ? (mobile ? -6 : -10) : (mobile ? 6 : 10)),
+                        rotateX: mobile ? -36 : -58,
+                        skewX: (index) => (index % 2 === 0 ? (mobile ? -5 : -8) : (mobile ? 5 : 8)),
                         opacity: 0,
                         filter: 'brightness(1.45)',
                         transformOrigin: '50% 100%',
                     })
                     gsap.set('.pill-image', {
-                        scaleX: 0.72,
-                        scaleY: 0.88,
-                        x: (index) => (index === 0 ? (desktop ? 44 : 18) : (desktop ? -44 : -18)),
-                        y: desktop ? 18 : 10,
-                        rotate: (index) => (index === 0 ? -10 : 10),
+                        scaleX: mobile ? 0.86 : 0.72,
+                        scaleY: mobile ? 0.94 : 0.88,
+                        x: (index) => (index === 0 ? (desktop ? 44 : 10) : (desktop ? -44 : -10)),
+                        y: desktop ? 18 : 4,
+                        rotate: (index) => (index === 0 ? (mobile ? -5 : -10) : (mobile ? 5 : 10)),
                         opacity: 0,
                         filter: 'brightness(1.15)',
                     })
@@ -86,9 +86,9 @@ const About = () => {
                         defaults: { ease: 'none' },
                         scrollTrigger: {
                             trigger: sectionRef.current,
-                            start: desktop ? 'top 82%' : 'top 88%',
+                            start: desktop ? 'top 82%' : 'top 90%',
                             end: introEnd,
-                            scrub: 0.65,
+                            scrub: desktop ? 0.65 : 0.4,
                             invalidateOnRefresh: true,
                         },
                     })
@@ -136,7 +136,7 @@ const About = () => {
                             trigger: sectionRef.current,
                             start: desktop ? 'top 76%' : 'top 78%',
                             end: imageEnd,
-                            scrub: desktop ? 0.95 : 0.8,
+                            scrub: desktop ? 0.95 : 0.55,
                             invalidateOnRefresh: true,
                         },
                     })
